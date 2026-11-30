@@ -353,6 +353,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ember);outline-
     <button id="pSound" class="btn ghost">Sound: on</button>
     <button id="pRestart" class="btn ghost">Restart chapter</button>
     <button id="pEdit" class="btn ghost">Edit Wanderer</button>
+    <button id="pHome" class="btn ghost">Home</button>
   </div>
 
   <div id="end" class="panel" hidden>
@@ -369,6 +370,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ember);outline-
     <button id="eNext" class="btn primary">Continue to Chapter 2</button>
     <button id="eAgain" class="btn ghost">Replay chapter</button>
     <button id="eEdit" class="btn ghost">Edit Wanderer</button>
+    <button id="eHome" class="btn ghost">Home</button>
   </div>
 
   <div id="brew" class="panel" hidden>
@@ -2619,6 +2621,22 @@ $("#pSound").addEventListener("click", () => { A.on = !A.on; if (A.master) A.mas
 $("#pRestart").addEventListener("click", () => { G.menu = false; $("#dialog").hidden = true; G.talk = false; startChapter(); });
 $("#pEdit").addEventListener("click", () => { G.menu = false; $("#dialog").hidden = true; G.talk = false; openCreator(); });
 $("#eAgain").addEventListener("click", () => startChapter());
+function goHome() {
+  sched.length = 0; G.menu = G.talk = G.cine = G.brewing = G.valves = false; B.open = false;
+  for (const id of ["hud", "end", "pause", "dialog", "brew", "valves", "creator"]) $("#" + id).hidden = true;
+  for (const e of enemies) { scene.remove(e.sp); scene.remove(e.sh); if (e.tm) scene.remove(e.tm); if (e.sm) scene.remove(e.sm); } enemies.length = 0;
+  for (const p of projectiles) scene.remove(p.sp); projectiles.length = 0;
+  for (const p of pickups) scene.remove(p.sp); pickups.length = 0;
+  for (const b of bombs) scene.remove(b.sp); bombs.length = 0;
+  for (const p of puddles) scene.remove(p.m); puddles.length = 0;
+  playerSp.visible = playerBlob.visible = petSp.visible = petBlob.visible = false;
+  pipSp.visible = pipSh.visible = tomasSp.visible = tomasSh.visible = orb.visible = kingSp.visible = false; orbLight.intensity = 0;
+  for (const k in NPCS) NPCS[k].sp.visible = NPCS[k].sh.visible = NPCS[k].bub.visible = false;
+  for (const s_ of srcList) { s_.r = s_.t = 0; }
+  $("#lowhp").style.opacity = 0; CH = 1; A.music = 0; G.mode = "title"; $("#title").hidden = false; fade(0);
+}
+$("#eHome").addEventListener("click", () => { SFX.ui(); goHome(); });
+$("#pHome").addEventListener("click", () => { SFX.ui(); goHome(); });
 $("#eNext").addEventListener("click", () => startChapter(CH + 1));
 $("#eEdit").addEventListener("click", () => openCreator());
 
