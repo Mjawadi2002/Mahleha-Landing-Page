@@ -16,25 +16,90 @@ export function initRope(canvas, { getScrollVelocity = () => 0, reduced = false 
   const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
   camera.position.set(0, 0, 10);
 
-  // plaster wall: cobalt, uneven, with a warm pool where the lights hang
+  // the wall behind the lights is alive: daylight falls through the green-framed front windows,
+  // palm fronds (the palms of the logo and the printed menu) sway their shadows across it and
+  // leaves dapple the light. The light's colour follows the hour in Athens (hero[data-phase]).
+  function palmTexture() {
+    const S = mobile ? 512 : 1024, c = document.createElement("canvas"), g = c.getContext("2d");
+    c.width = c.height = S;
+    g.fillStyle = "#000"; g.fillRect(0, 0, S, S);
+    g.strokeStyle = "#fff"; g.lineCap = "round";
+    const frond = (x0, y0, ang, len, bend) => {
+      const cx = x0 + Math.cos(ang) * len * 0.5 + bend * S * 0.12, cy = y0 + Math.sin(ang) * len * 0.5 + S * 0.05;
+      const x1 = x0 + Math.cos(ang) * len, y1 = y0 + Math.sin(ang) * len + S * 0.12;
+      g.lineWidth = S * 0.012; g.beginPath(); g.moveTo(x0, y0); g.quadraticCurveTo(cx, cy, x1, y1); g.stroke();
+      for (let t = 0.08; t < 0.98; t += 0.032) {
+        const u = 1 - t, px = u * u * x0 + 2 * u * t * cx + t * t * x1, py = u * u * y0 + 2 * u * t * cy + t * t * y1;
+        const tx = 2 * u * (cx - x0) + 2 * t * (x1 - cx), ty = 2 * u * (cy - y0) + 2 * t * (y1 - cy), tl = Math.hypot(tx, ty);
+        const dx = tx / tl, dy = ty / tl, L = len * 0.3 * Math.sin(Math.PI * (0.12 + 0.88 * t)) * (1 - t * 0.35);
+        for (const side of [-1, 1]) {
+          const a = side * (1.05 - t * 0.35);
+          let lx = dx * Math.cos(a) - dy * Math.sin(a), ly = dx * Math.sin(a) + dy * Math.cos(a);
+          ly += 0.55; const ll = Math.hypot(lx, ly); lx /= ll; ly /= ll;           // leaflets droop
+          g.lineWidth = S * 0.011 * (1 - t * 0.5);
+          g.beginPath(); g.moveTo(px, py);
+          g.quadraticCurveTo(px + lx * L * 0.55 + side * dy * L * 0.08, py + ly * L * 0.45, px + lx * L, py + ly * L);
+          g.stroke();
+        }
+      }
+    };
+    frond(S * 1.02, S * -0.04, Math.PI * 0.82, S * 0.95, -0.6);
+    frond(S * 1.04, S * 0.02, Math.PI * 0.95, S * 0.8, 0.4);
+    frond(S * 0.98, S * -0.06, Math.PI * 0.66, S * 0.7, -0.2);
+    const soft = document.createElement("canvas"); soft.width = soft.height = S;
+    const sg = soft.getContext("2d"); sg.filter = `blur(${S * 0.0028}px)`; sg.drawImage(c, 0, 0);
+    const tex = new THREE.CanvasTexture(soft);
+    tex.wrapS = tex.wrapT = THREE.ClampToEdgeWrapping; tex.generateMipmaps = true; tex.minFilter = THREE.LinearMipmapLinearFilter;
+    return tex;
+  }
   const wall = new THREE.Mesh(
     new THREE.PlaneGeometry(40, 24),
     new THREE.ShaderMaterial({
-      uniforms: { uTime: { value: 0 }, uWarm: { value: 0 } },
+      uniforms: {
+        uTime: { value: 0 }, uWarm: { value: 0 }, uPalm: { value: palmTexture() },
+        uLight: { value: new THREE.Color(1, 0.8, 0.55) }, uPower: { value: 0.5 }, uView: { value: new THREE.Vector2(16, 9) },
+        uMobile: { value: mobile ? 1 : 0 },
+      },
       vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
       fragmentShader: `
-        varying vec2 vUv; uniform float uTime; uniform float uWarm;
+        varying vec2 vUv; uniform float uTime, uWarm, uPower, uMobile; uniform vec3 uLight; uniform vec2 uView; uniform sampler2D uPalm;
         float h(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
         float n(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
           return mix(mix(h(i),h(i+vec2(1,0)),f.x), mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x), f.y); }
+        float fbm(vec2 p){ return n(p)*.5 + n(p*2.03+7.1)*.3 + n(p*4.1+3.3)*.2; }
+        vec2 rot(vec2 p, vec2 c, float a){ p-=c; return vec2(p.x*cos(a)-p.y*sin(a), p.x*sin(a)+p.y*cos(a))+c; }
         void main(){
-          vec2 p = vUv*vec2(40.,24.);
-          float plaster = n(p*1.3)*.55 + n(p*4.1)*.3 + n(p*11.)*.15;
+          vec2 w = (vUv-.5)*vec2(40.,24.);                 // wall position in world units
+          float plaster = n(w*1.3)*.55 + n(w*4.1)*.3 + n(w*11.)*.15;
           vec3 base = mix(vec3(.005,.009,.045), vec3(.014,.024,.10), plaster);
-          float vign = smoothstep(1.05, .2, length((vUv-vec2(.5,.62))*vec2(1.6,1.2)));
+          vec2 s = w/uView;                                 // -0.5..0.5 across what the camera sees
+          float vign = smoothstep(1.05, .2, length((s*vec2(1.,1.)+vec2(0.,-.12))*vec2(1.1,1.3)));
           vec3 col = base*(.45+.75*vign);
-          float pool = smoothstep(.55, 0., length((vUv-vec2(.5,.66))*vec2(1.3,2.4)));
-          col += vec3(1.,.62,.3)*pool*.09*uWarm;
+
+          // the window's light patch: skewed, soft-edged, drifting very slowly like the sun
+          float t = uTime;
+          vec2 c = mix(vec2(.27,.1), vec2(0.,.2), uMobile) + vec2(sin(t*.05)*.03, cos(t*.04)*.02);
+          vec2 q = (s-c)/mix(vec2(.52,.74), vec2(1.1,.62), uMobile);
+          q.x += q.y*.38;                                   // light enters at an angle
+          float win = smoothstep(.5,.36,abs(q.x)) * smoothstep(.5,.34,abs(q.y));
+          // green-framed window: a centre mullion and a transom
+          float bars = smoothstep(.012,.03,abs(q.x)) * smoothstep(.01,.028,abs(q.y-.16));
+          // palm shadows: the fronds sway in the breeze and their leaflets flutter
+          vec2 pu = q*.95 + vec2(.42,.5);
+          pu = rot(pu, vec2(1.,1.05), sin(t*.45)*.05 + sin(t*1.3+1.)*.018);
+          pu += .012*vec2(n(pu*9.+t*.7)-.5, n(pu*9.-t*.6)-.5);
+          vec2 e = vec2(.006,0.);
+          float palm = (texture2D(uPalm,pu).r + texture2D(uPalm,pu+e).r + texture2D(uPalm,pu-e.yx).r)/3.;
+          // dappled leaf light from the bougainvillea outside
+          float dap = .78 + .45*smoothstep(.42,.75, fbm(q*5.5 + vec2(t*.12, -t*.08)));
+          float light = win*bars*(1.-palm*.9)*dap;
+          col += uLight*light*uPower*.3*uWarm;
+          // a soft halo of the same light around the patch
+          col += uLight*smoothstep(.95,.0,length(q))*.022*uPower*uWarm;
+          // the warm pool where the bulbs hang
+          float pool = smoothstep(.55, 0., length((s-vec2(0.,.28))*vec2(1.1,2.)));
+          col += vec3(1.,.62,.3)*pool*.06*uWarm;
+          col += (h(vUv*vec2(1903.,1171.)+fract(t))-.5)*.012;  // film grain keeps gradients clean
           gl_FragColor = vec4(col,1.);
         }`,
     })
@@ -69,6 +134,8 @@ export function initRope(canvas, { getScrollVelocity = () => 0, reduced = false 
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
+    const dw = camera.position.z - wall.position.z, vh = 2 * Math.tan((camera.fov * Math.PI) / 360) * dw;
+    wall.material.uniforms.uView.value.set(vh * camera.aspect, vh);
     composer.setSize(w, h);
     bloom.resolution.set(w, h);
     ropes.forEach((r, k) => {
@@ -118,6 +185,13 @@ export function initRope(canvas, { getScrollVelocity = () => 0, reduced = false 
   hero.addEventListener("touchmove", onMove, { passive: true });
   hero.addEventListener("pointerleave", () => { pointer.active = false; lastX = null; });
 
+  // window light per time of day: amber morning, golden afternoon, pink dusk, blue streetlight at night
+  const LIGHT = {
+    morning: { c: new THREE.Color(1.0, 0.74, 0.46), p: 0.62 },
+    afternoon: { c: new THREE.Color(1.0, 0.84, 0.6), p: 0.55 },
+    evening: { c: new THREE.Color(1.0, 0.42, 0.58), p: 0.48 },
+    night: { c: new THREE.Color(0.42, 0.56, 1.0), p: 0.42 },
+  };
   const G = new THREE.Vector3(0, -9.8, 0);
   const tmp = new THREE.Vector3();
   const m4 = new THREE.Matrix4();
@@ -166,7 +240,11 @@ export function initRope(canvas, { getScrollVelocity = () => 0, reduced = false 
 
   function draw(dt = 1 / 60) {
     lit = Math.min(1, lit + dt * 0.8);
-    wall.material.uniforms.uWarm.value = lit;
+    const U = wall.material.uniforms;
+    U.uWarm.value = lit;
+    if (!reduced) U.uTime.value += dt;
+    const ph = LIGHT[hero.dataset.phase] || LIGHT.night;
+    const k = reduced ? 1 : 0.03; U.uLight.value.lerp(ph.c, k); U.uPower.value += (ph.p - U.uPower.value) * k;
     ropes.forEach((r, k) => {
       const arr = r.line.geometry.attributes.position.array;
       r.pts.forEach((p, i) => { arr[i * 3] = p.x; arr[i * 3 + 1] = p.y; arr[i * 3 + 2] = p.z; });

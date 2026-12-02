@@ -1,4 +1,4 @@
-import { initRope } from "./rope.js?v=11";
+import { initRope } from "./rope.js?v=14";
 import { initInk } from "./ink.js?v=32";
 import { LANGS, T, UI, TITLES, FLAGS } from "./i18n.js?v=32";
 import { MENU, ICONS, pick, price } from "./menu-data.js?v=20";
