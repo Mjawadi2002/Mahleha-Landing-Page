@@ -1,11 +1,11 @@
 import { initRope } from "./rope.js?v=11";
-import { initInk } from "./ink.js?v=31";
+import { initInk } from "./ink.js?v=32";
 import { LANGS, T, UI, TITLES, FLAGS } from "./i18n.js?v=32";
 import { MENU, ICONS, pick, price } from "./menu-data.js?v=20";
 import { initChat } from "./chat.js?v=35";
 import { initNeon } from "./neon.js?v=2";
 import { initSun } from "./sun.js?v=1";
-import { initBoothCam } from "./booth-cam.js?v=1";
+import { initBoothCam } from "./booth-cam.js?v=2";
 
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const desktop = () => innerWidth > 900;
@@ -592,7 +592,7 @@ if (!reduced) gsap.fromTo("#now, #phase", { opacity: 0, y: 14 }, { opacity: 1, y
 (function spots() {
   const SPOTS = [
     { k: "window", x: 20, y: 62.5, to: "#place", img: "assets/img/table.png", label: { el: "Τα τζάμια στην πλατεία", en: "The front windows", fr: "Les vitrines", es: "Los ventanales", ar: "النوافذ الأمامية" } },
-    { k: "table", x: 58, y: 61, to: ".ch--table", img: "assets/img/table.png", label: { el: "Το μακρύ τραπέζι", en: "The long table", fr: "La grande table", es: "La mesa larga", ar: "الطاولة الطويلة" } },
+    { k: "table", x: 58, y: 61, to: ".ch--table", img: "assets/hf/table-clay.webp", label: { el: "Το μακρύ τραπέζι", en: "The long table", fr: "La grande table", es: "La mesa larga", ar: "الطاولة الطويلة" } },
     { k: "neon", x: 72, y: 25, to: ".ch--night", img: "assets/img/neon.jpg", label: { el: "Το νέον", en: "The neon sign", fr: "L'enseigne néon", es: "El letrero de neón", ar: "لافتة النيون" } },
     { k: "booth", x: 84, y: 41, to: ".ch--booth", img: "assets/img/booth.png", label: { el: "Ο φωτογραφικός θάλαμος", en: "The photo booth", fr: "Le photomaton", es: "El fotomatón", ar: "كشك الصور" } },
   ];

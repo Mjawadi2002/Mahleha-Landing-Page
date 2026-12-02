@@ -109,7 +109,7 @@ export function initInk(canvas, { getProgress, getLang, reduced = false }) {
     maskWord = word;
     mctx.clearRect(0, 0, dw, dh);
     mctx.fillStyle = "#fff"; mctx.textAlign = "center"; mctx.textBaseline = "middle";
-    const family = lang === "ar" ? `"IBM Plex Sans Arabic", sans-serif` : `"Noto Serif Display", Georgia, serif`;
+    const family = lang === "ar" ? `"IBM Plex Sans Arabic", sans-serif` : `"Piazzolla", Georgia, serif`;
     const style = lang === "ar" ? "700" : "italic 500";
     let size = dh * (aspect >= 1 ? 0.34 : 0.17);
     mctx.font = `${style} ${size}px ${family}`;

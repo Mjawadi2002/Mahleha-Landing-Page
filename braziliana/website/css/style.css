@@ -1,7 +1,8 @@
 /* Braziliana
    Theme: one night-cobalt ground, one accent (the pink of the real neon sign).
-   Type: Noto Serif Display for headlines (after the vintage magazine covers on the bar's wall),
-         Manrope for reading, Comfortaa only for the neon sign. IBM Plex Sans Arabic for Arabic.
+   Type: Piazzolla for headlines (heavy roman, light italic for accents), Sofia Sans for reading,
+         Sofia Sans Extra Condensed for poster labels, Comfortaa only for the neon sign.
+         All four cover Greek. IBM Plex Sans Arabic for Arabic.
    Shapes: controls are pills, cards are 20px, photos are printed with a white border.
    z-scale: content 1, rail 20, nav 30, chat 35, flash 40, grain 50, loader 60 */
 :root {
@@ -16,8 +17,9 @@
   --line: rgba(242, 243, 248, 0.12);
   --glass: rgba(255, 255, 255, 0.06);
   --paper: #f4f1ea;
-  --serif: "Noto Serif Display", Georgia, serif;
-  --sans: "Manrope", system-ui, -apple-system, sans-serif;
+  --serif: "Piazzolla", Georgia, serif;
+  --sans: "Sofia Sans", system-ui, -apple-system, sans-serif;
+  --cond: "Sofia Sans Extra Condensed", "Sofia Sans", sans-serif;
   --tube: "Comfortaa", var(--sans);
   --pad: clamp(20px, 5vw, 64px);
   --max: 1240px;
@@ -738,3 +740,39 @@ html[lang="ar"] .hero__phase { font-family: "IBM Plex Sans Arabic", var(--serif)
 .cam__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 16px; }
 @media (prefers-reduced-motion: reduce) { .spot::before, .now__dot { animation: none; } }
 .menu__clay[hidden], .cam [hidden] { display: none !important; }
+
+
+/* ============ type system: Piazzolla + Sofia Sans (+ Extra Condensed labels) ============ */
+body { font-size: clamp(17px, 0.35vw + 15.6px, 19px); letter-spacing: 0.003em; }
+h2 { font-weight: 800; font-variation-settings: "opsz" 30; letter-spacing: -0.03em; line-height: 0.98; }
+h2 + p { font-size: 1.06em; }
+.menu__tab { font-weight: 700; font-variation-settings: "opsz" 30; letter-spacing: -0.02em; }
+.menu__tab[aria-selected="true"] { font-weight: 500; }
+.menu__cat, .ticket h3, .syros h3, .chat__title, .msg-menu b, .spot__card b, .pages__clay figcaption, .hero__phase, .foot__bio { font-variation-settings: "opsz" 24; }
+.menu__item b { font-weight: 700; letter-spacing: 0; }
+.menu__item em { font-weight: 700; font-variation-settings: "opsz" 18; }
+.visit__street { font-weight: 800; font-variation-settings: "opsz" 30; letter-spacing: -0.025em; }
+.sheet__links a span { font-weight: 800; font-variation-settings: "opsz" 30; }
+
+/* poster labels in the extra-condensed cut */
+.ticket__stub time b, .booth__steps li::before, .score { font-family: var(--cond); font-weight: 900; letter-spacing: -0.01em; }
+.ticket__stub time b { font-size: clamp(78px, 7vw, 108px); }
+.booth__steps li::before { font-size: clamp(34px, 3.2vw, 50px); }
+.ticket__stub time span, .menu__tab small, .menu__cat small, .day li, .now, .pages__hint, .hero__hint, .menu__note, .spot__card small {
+  font-family: var(--cond); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.now { font-size: 14px; } .day li { font-size: 13px; } .menu__tab small { font-size: 13px; } .menu__note, .pages__hint, .hero__hint { font-size: 13px; }
+.nav__links a, .btn { font-family: var(--cond); font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; font-size: 15px; }
+.btn { font-size: 16px; }
+
+/* marquee: condensed poster caps, every other word a light italic outline */
+.marquee__item { font: 900 clamp(34px, 4.6vw, 70px)/1 var(--cond); letter-spacing: 0.01em; text-transform: uppercase; font-style: normal; }
+.marquee__item:nth-child(4n+3) { font: italic 500 clamp(30px, 4vw, 60px)/1 var(--serif); text-transform: none; font-variation-settings: "opsz" 30; }
+
+/* Arabic keeps its own face everywhere */
+html[lang="ar"] .nav__links a, html[lang="ar"] .btn, html[lang="ar"] .now, html[lang="ar"] .day li, html[lang="ar"] .menu__note,
+html[lang="ar"] .pages__hint, html[lang="ar"] .hero__hint, html[lang="ar"] .marquee__item { font-family: "IBM Plex Sans Arabic", var(--sans); letter-spacing: 0; text-transform: none; }
+html[lang="ar"] body { font-family: "IBM Plex Sans Arabic", var(--sans); }
+/* Piazzolla's heavy cut sets words close: open the word spaces back up */
+h2, .visit__street, .sheet__links a span, .menu__tab { letter-spacing: -0.018em; word-spacing: 0.1em; }
+.now { white-space: nowrap; flex-wrap: nowrap; font-size: 13px; }
+@media (min-width: 901px) { .hero h1 { font-size: clamp(56px, 8.2vw, 128px); } }

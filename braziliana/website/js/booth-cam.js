@@ -127,7 +127,7 @@ export function initBoothCam({ trigger, getLang, getBrand, reduced = false }) {
     g.shadowColor = "#ff3d6e"; g.shadowBlur = 18; g.fillStyle = "#ff3d6e";
     g.fillText(getBrand(), c.width / 2, y);
     g.shadowBlur = 0; g.fillStyle = "#20243a";
-    g.font = `600 22px Manrope, sans-serif`;
+    g.font = `700 24px "Sofia Sans", sans-serif`;
     const d = new Date(), dd = `${String(d.getDate()).padStart(2, "0")}.${String(d.getMonth() + 1).padStart(2, "0")}.${d.getFullYear()}`;
     g.fillText(`${t().place} · ${dd}`, c.width / 2, y + 50);
     return new Promise((r) => c.toBlob(r, "image/png"));
