@@ -3,7 +3,7 @@ import { initInk } from "./ink.js?v=32";
 import { LANGS, T, UI, TITLES, FLAGS } from "./i18n.js?v=32";
 import { MENU, ICONS, pick, price } from "./menu-data.js?v=20";
 import { initChat } from "./chat.js?v=35";
-import { initNeon } from "./neon.js?v=2";
+import { TRACK, VSPOTS } from "./hero-track.js?v=1";
 import { initSun } from "./sun.js?v=1";
 import { initMenuPalms, initReadingLamp, initPetals } from "./ambient.js?v=1";
 import { initCurtains, initFoosBall, initNeonReflection } from "./ambient2.js?v=1";
@@ -181,7 +181,7 @@ if (!reduced) {
 
   /* NIGHT */
   gsap.timeline({ scrollTrigger: { trigger: ".ch--night", start: "top top", end: "bottom bottom", scrub: 0.8 } })
-    .fromTo(".night__img img", { scale: 1.3 }, { scale: 1.02, ease: "none", duration: 1 })
+    .fromTo(".night__img img, .night__vid", { scale: 1.3 }, { scale: 1.02, ease: "none", duration: 1 })
     .fromTo(".night__line", { opacity: 0, y: 50, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "power3.out" }, 0.35);
 
   /* VISIT: the pin drops onto Arkadon 4 and keeps pinging */
@@ -334,7 +334,7 @@ function clayWord(p) {
   const e = 1 - Math.pow(1 - t, 3);
   fig.style.opacity = Math.min(1, t * 2.2);
   fig.style.clipPath = `inset(${(1 - e) * 100}% -40px -60px -40px)`;
-  fig.querySelector("img").style.transform = `translateY(${(1 - e) * 18}%) scale(${1.08 - e * 0.08})`;
+  fig.querySelector("video").style.transform = `translateY(${(1 - e) * 18}%) scale(${1.08 - e * 0.08})`;
 }
 
 /* ---------- HERO diorama: neon switches on, floats, follows the cursor, then the camera dives in ---------- */
@@ -437,7 +437,13 @@ initSun($("#sun"), { getProgress: () => noonP, reduced });
 /* ---------- NIGHT: neon shader + the line lights up word by word ---------- */
 let nightP = 0;
 ScrollTrigger.create({ trigger: ".ch--night", start: "top 80%", end: "bottom bottom", onUpdate: (st) => (nightP = st.progress) });
-initNeon($("#neonGl"), { src: "assets/img/neon.jpg", getProgress: () => nightP, reduced });
+// the real neon photo, animated: the tubes light up stroke by stroke as you scroll in
+const nightVid = $(".night__vid");
+if (nightVid) nightVid.src = `${nightVid.dataset.src}.${document.createElement("video").canPlayType('video/webm; codecs="vp9"') ? "webm" : "mp4"}`;
+if (nightVid && !reduced) {
+  nightVid.addEventListener("loadeddata", () => nightVid.classList.add("is-live"), { once: true });
+  scrubber(nightVid, () => Math.min(1, Math.max(0, (nightP - 0.04) / 0.55)));
+}
 (function nightWords() {
   const line = $(".night__line");
   let words = [];
@@ -591,6 +597,7 @@ listeners.push(renderNow);
 if (!reduced) gsap.fromTo("#now, #phase", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 1, ease: "expo.out", stagger: 0.15, delay: 1.9 });
 
 /* ---------- the dollhouse is a map: each glowing dot opens that part of the story ---------- */
+let spotOverride = null, renderSpots = () => {};
 (function spots() {
   const SPOTS = [
     { k: "window", x: 20, y: 62.5, to: "#place", img: "assets/img/table.png", label: { el: "Τα τζάμια στην πλατεία", en: "The front windows", fr: "Les vitrines", es: "Los ventanales", ar: "النوافذ الأمامية" } },
@@ -601,10 +608,10 @@ if (!reduced) gsap.fromTo("#now, #phase", { opacity: 0, y: 14 }, { opacity: 1, y
   const GO = { el: "Δες το", en: "Take me there", fr: "Y aller", es: "Ir allí", ar: "خذني إلى هناك" };
   const box = $("#spots");
   function render() {
-    box.innerHTML = SPOTS.map((s, i) => `<button class="spot" type="button" data-k="${s.k}" data-to="${s.to}" style="left:${s.x}%;top:${s.y}%;--d:${i * 0.5}s" aria-label="${pick(s.label, lang)}">
+    box.innerHTML = SPOTS.map((s, i) => `<button class="spot" type="button" data-k="${s.k}" data-to="${s.to}" style="left:${(spotOverride?.[s.k] ?? s).x}%;top:${(spotOverride?.[s.k] ?? s).y}%;--d:${i * 0.5}s" aria-label="${pick(s.label, lang)}">
       <span class="spot__card"><img src="${s.img}" alt="" loading="lazy" /><b>${pick(s.label, lang)}</b><small>${pick(GO, lang)} →</small></span></button>`).join("");
   }
-  render(); listeners.push(render);
+  render(); listeners.push(render); renderSpots = render;
   box.addEventListener("click", (e) => {
     const b = e.target.closest(".spot"); if (!b) return;
     const el = $(b.dataset.to);
@@ -626,3 +633,105 @@ initCurtains($(".ch--booth"), { reduced });
 initFoosBall($(".ch--foos"), { reduced });
 const reflection = initNeonReflection($(".foot__brand"), { getText: () => brandOf(lang), reduced });
 listeners.push(() => reflection.localize());
+
+/* ---------- Higgsfield videos ---------- */
+// WebM (VP9) where the browser takes it, H.264 MP4 elsewhere (older Safari)
+const VEXT = document.createElement("video").canPlayType('video/webm; codecs="vp9"') ? "webm" : "mp4";
+$$("video[data-src]:not([src])").forEach((v) => (v.src = `${v.dataset.src}.${VEXT}`));
+// keep a muted video paused and let a progress value (scroll) pick the frame
+function scrubber(v, getP, { ease = 0.2 } = {}) {
+  let primed = false, cur = 0, vis = false;
+  const prime = () => {
+    if (primed) return; primed = true; v.preload = "auto";
+    const pr = v.play(); if (pr) pr.then(() => v.pause()).catch(() => {});
+  };
+  new IntersectionObserver(([e]) => { vis = e.isIntersecting; if (vis) prime(); }, { rootMargin: "80% 0px" }).observe(v);
+  (function tick() {
+    requestAnimationFrame(tick);
+    if (!vis || !v.duration || v.readyState < 1) return;
+    const target = Math.min(v.duration - 0.04, Math.max(0, getP() * v.duration));
+    cur += (target - cur) * ease;
+    if (!v.seeking && Math.abs(v.currentTime - cur) > 0.025) v.currentTime = cur;
+  })();
+}
+
+/* EVENINGS: ΠΟΙΗΣΗ rises out of the mud with the scroll */
+const poiisi = $("#clayWord video");
+if (poiisi && !reduced) scrubber(poiisi, () => Math.min(1, Math.max(0, (pagesProgress - 0.5) / 0.4)));
+
+/* FOOSBALL: the clay replay loops while it's on screen */
+const foosVid = $("video.foos__clay");
+if (foosVid && !reduced) {
+  new IntersectionObserver(([e]) => { if (e.isIntersecting) { foosVid.preload = "auto"; foosVid.play().catch(() => {}); } else foosVid.pause(); }).observe(foosVid);
+}
+
+/* TOUR: scrolling walks you from the photo booth to the neon */
+(function tour() {
+  const v = $("#tourVid"), stops = $("#tourStops"), bar = $("#tourBar");
+  if (!v) return;
+  const STOPS = [
+    { at: 0, el: "Ο φωτογραφικός θάλαμος", en: "The photo booth", fr: "Le photomaton", es: "El fotomatón", ar: "كشك الصور" },
+    { at: 0.24, el: "Η γωνιά με τα βιβλία", en: "The book corner", fr: "Le coin lecture", es: "El rincón de lectura", ar: "ركن الكتب" },
+    { at: 0.5, el: "Το μακρύ τραπέζι", en: "The long table", fr: "La grande table", es: "La mesa larga", ar: "الطاولة الطويلة" },
+    { at: 0.8, el: "Το νέον και το ποδοσφαιράκι", en: "The neon and the foosball", fr: "Le néon et le baby-foot", es: "El neón y el futbolín", ar: "النيون وكرة الطاولة" },
+  ];
+  const LABEL = { el: "Μια βόλτα στη Βραζιλιάνα: ο φωτογραφικός θάλαμος, η γωνιά με τα βιβλία, το μακρύ τραπέζι, το νέον και το ποδοσφαιράκι",
+    en: "A walk through Braziliana: the photo booth, the book corner, the long table, the neon and the foosball",
+    fr: "Une visite de Braziliana : le photomaton, le coin lecture, la grande table, le néon et le baby-foot",
+    es: "Un paseo por Braziliana: el fotomatón, el rincón de lectura, la mesa larga, el neón y el futbolín",
+    ar: "جولة في Braziliana: كشك الصور، ركن الكتب، الطاولة الطويلة، النيون وكرة الطاولة" };
+  v.src = `assets/video/${matchMedia("(max-width: 900px)").matches ? "tour-s" : "tour"}.${VEXT}`;
+  let p = 0, on = -1;
+  const render = () => {
+    stops.innerHTML = STOPS.map((s, i) => `<li class="${i === on ? "is-on" : ""}">${s[lang] ?? s.en}</li>`).join("");
+    v.setAttribute("aria-label", LABEL[lang] ?? LABEL.en);
+  };
+  render(); listeners.push(render);
+  if (reduced) { v.controls = true; return; }
+  ScrollTrigger.create({ trigger: "#tour", start: "top top", end: "bottom bottom", onUpdate: (st) => {
+    p = st.progress; bar.style.transform = `scaleX(${p})`;
+    let k = 0; STOPS.forEach((s, i) => { if (p >= s.at) k = i; });
+    if (k !== on) { on = k; $$("#tourStops li").forEach((li, i) => li.classList.toggle("is-on", i === on)); }
+  } });
+  scrubber(v, () => p, { ease: 0.16 });
+  gsap.fromTo(".tour__frame", { y: 120, rotation: 4, opacity: 0 }, { y: 0, rotation: 0, opacity: 1, ease: "expo.out", duration: 1.4, scrollTrigger: { trigger: "#tour", start: "top 75%" } });
+  gsap.fromTo(".tour__copy > *", { y: 40, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.1, ease: "expo.out", duration: 1.1, scrollTrigger: { trigger: "#tour", start: "top 60%" } });
+})();
+
+/* HERO: in the evening and at night (Athens time) the diorama's lights come on for real.
+   The AI video's neon was misspelled, so its tubes were painted out frame by frame and the
+   site's own neon (in the visitor's language) rides on the tracked position instead. */
+(function heroLights() {
+  const box = $(".hero__box"), v = $(".hero__vid"), neon = $(".hero__mini-neon");
+  if (!box || !v || reduced) return;
+  const phase = $("#hero").dataset.phase;
+  if (phase !== "evening" && phase !== "night") return;
+  const ua = navigator.userAgent, webkitOnly = /iP(hone|ad|od)/.test(ua) || (/Safari/.test(ua) && !/Chrome|Chromium|Edg|Android/.test(ua));
+  if (webkitOnly || !v.canPlayType('video/webm; codecs="vp9"')) return; // no alpha video there: keep the still
+  const hold = phase === "night" ? TRACK.length - 1 : VSPOTS.eveningFrame;
+  let ratio = 0;
+  const measure = () => { neon.style.fontSize = "100px"; ratio = neon.offsetWidth / 100; neon.style.fontSize = ""; };
+  function place(f) {
+    const t = TRACK[Math.max(0, Math.min(TRACK.length - 1, f))]; if (!t) return;
+    const [cx, cy, w, ang, lit] = t, bw = box.clientWidth;
+    neon.style.left = `${cx * 100}%`; neon.style.top = `${cy * 100}%`;
+    box.style.setProperty("--fs", `${(w * bw) / (ratio || 6)}px`);
+    box.style.setProperty("--skew", `${ang}deg`);
+    neon.style.opacity = lit;
+  }
+  v.src = "assets/video/hero-lights.webm";
+  v.preload = "auto";
+  v.addEventListener("loadeddata", () => {
+    gsap.killTweensOf(neon); measure(); place(0);
+    box.classList.add("is-video");
+    spotOverride = VSPOTS[phase]; renderSpots();
+    v.play().catch(() => {});
+    (function follow() {
+      const f = Math.round(v.currentTime * 24);
+      if (f >= hold || v.ended) { v.pause(); place(hold); return; }
+      place(f); requestAnimationFrame(follow);
+    })();
+  }, { once: true });
+  listeners.push(() => requestAnimationFrame(() => { measure(); place(v.paused ? hold : Math.round(v.currentTime * 24)); }));
+  addEventListener("resize", () => place(v.paused ? hold : Math.round(v.currentTime * 24)));
+})();

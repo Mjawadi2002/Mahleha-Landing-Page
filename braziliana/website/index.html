@@ -10,12 +10,12 @@
   <meta property="og:title" content="Βραζιλιάνα" />
   <meta property="og:description" content="Καφές, brunch, φαγητό και κοκτέιλ, όλη μέρα, στην Πλατεία Μερκούρη." />
   <meta property="og:image" content="assets/img/neon.jpg" />
-  <link rel="icon" href="assets/img/logo.png" />
+  <link rel="icon" href="assets/hf/logo-clay-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Piazzolla:ital,opsz,wght@0,8..30,400..900;1,8..30,400..700&family=Sofia+Sans:ital,wght@0,400..800;1,400..600&family=Sofia+Sans+Extra+Condensed:wght@600..900&family=Comfortaa:wght@300;400&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="assets/img/neon.jpg" />
-  <link rel="stylesheet" href="css/style.css?v=51" />
+  <link rel="stylesheet" href="css/style.css?v=52" />
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"BarOrPub","name":"Βραζιλιάνα (Braziliana)","image":"assets/img/neon.jpg",
    "address":{"@type":"PostalAddress","streetAddress":"Αρκάδων 4, Πλατεία Μερκούρη","addressLocality":"Άνω Πετράλωνα, Αθήνα","postalCode":"118 52","addressCountry":"GR"},
@@ -31,7 +31,7 @@
 
   <header class="nav" id="nav">
     <a class="nav__brand" href="#top">
-      <img src="assets/img/logo.png" alt="" width="40" height="40" />
+      <img src="assets/hf/logo-clay.webp" alt="" width="40" height="48" />
       <span data-en="Braziliana">Βραζιλιάνα</span>
     </a>
     <nav class="nav__links" aria-label="Menu">
@@ -84,6 +84,7 @@
       <div class="hero__diorama" id="diorama">
         <div class="hero__box">
           <img src="assets/hf/hero-diorama.webp" alt="" width="781" height="1400" fetchpriority="high" />
+          <video class="hero__vid" muted playsinline preload="none" aria-hidden="true"></video>
           <span class="hero__mini-neon" data-en="Braziliana" aria-hidden="true">Βραζιλιάνα</span>
           <div class="spots" id="spots"></div>
         </div>
@@ -104,6 +105,23 @@
 
     <!-- a moving band of what's on, speed follows the scroll -->
     <div class="marquee" id="marquee" aria-hidden="true"><div class="marquee__track" id="marqueeTrack"></div></div>
+
+    <!-- TOUR: scroll walks you through the room -->
+    <section class="ch--tour" id="tour">
+      <div class="tour__pin">
+        <div class="tour__glow" aria-hidden="true"></div>
+        <div class="tour__copy wrap">
+          <h2 data-en="Come on in.">Πέρασε μέσα.</h2>
+          <p data-en="Scroll to take a walk through the room.">Κύλησε για να κάνεις μια βόλτα στον χώρο.</p>
+          <ol class="tour__stops" id="tourStops"></ol>
+        </div>
+        <figure class="tour__frame">
+          <video class="tour__vid" id="tourVid" muted playsinline preload="metadata" poster="assets/video/tour.webp"></video>
+          <i class="tour__bar" aria-hidden="true"><b id="tourBar"></b></i>
+          <figcaption data-en="AI-animated from photos of the venue.">Κινούμενη εικόνα με AI από φωτογραφίες του χώρου.</figcaption>
+        </figure>
+      </div>
+    </section>
 
     <!-- MORNING: the round window opens to the room -->
     <section class="ch--morning" id="place" data-time="morning">
@@ -213,7 +231,7 @@
         <figure class="print print--foos">
           <div class="foos__swap">
             <img src="assets/img/foosball.png" alt="Το ποδοσφαιράκι δίπλα στον μπλε τοίχο" loading="lazy" />
-            <img class="foos__clay" src="assets/hf/foos.webp" alt="" loading="lazy" />
+            <video class="foos__clay" data-src="assets/video/foos" poster="assets/video/foos.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
             <i class="foos__ball" aria-hidden="true"></i>
           </div>
           <figcaption class="score"><b id="scoreA">0</b><span>-</span><b>0</b></figcaption>
@@ -230,7 +248,7 @@
       <div class="pages__pin">
         <canvas class="pages__gl" id="ink" aria-hidden="true"></canvas>
         <figure class="pages__clay" id="clayWord" aria-hidden="true">
-          <img src="assets/hf/poiisi.webp" alt="" loading="lazy" />
+          <video data-src="assets/video/poiisi" poster="assets/video/poiisi.webp" muted playsinline preload="none"></video>
           <figcaption data-en="Poetry">Ποίηση</figcaption>
         </figure>
         <div class="pages__copy wrap">
@@ -292,7 +310,7 @@
     <!-- NIGHT -->
     <section class="ch--night" data-time="night">
       <div class="night__pin">
-        <div class="night__img"><img src="assets/img/neon.jpg" alt="Η ροζ επιγραφή νέον «Βραζιλιάνα» πάνω στον μπλε τοίχο, δίπλα στη φωτεινή επιγραφή PHOTOS" loading="lazy" /><canvas class="night__gl" id="neonGl" aria-hidden="true"></canvas></div>
+        <div class="night__img"><img src="assets/img/neon.jpg" alt="Η ροζ επιγραφή νέον «Βραζιλιάνα» πάνω στον μπλε τοίχο, δίπλα στη φωτεινή επιγραφή PHOTOS" loading="lazy" /><video class="night__vid" data-src="assets/video/neon" muted playsinline preload="none" aria-hidden="true"></video></div>
         <h2 class="night__line wrap" data-en="When the sun goes down, the neon comes on.">Κι όταν πέσει ο ήλιος, ανάβει το νέον.</h2>
       </div>
     </section>
@@ -332,7 +350,7 @@
   </main>
 
   <footer class="foot">
-    <div class="foot__brand"><img src="assets/img/logo.png" alt="" width="64" height="64" loading="lazy" /><span class="neon neon--small" data-en="Braziliana">Βραζιλιάνα</span></div>
+    <div class="foot__brand"><img src="assets/hf/logo-clay@2x.webp" alt="" width="96" height="116" loading="lazy" /><span class="neon neon--small" data-en="Braziliana">Βραζιλιάνα</span></div>
     <p class="foot__bio">“a cool (full) bar and (All day) bar in Athens”</p>
     <p class="foot__meta"><span data-en="Arkadon 4, Plateia Merkouri, Ano Petralona">Αρκάδων 4, Πλατεία Μερκούρη, Άνω Πετράλωνα</span> · <a href="tel:+302117108428">211 710 8428</a></p>
   </footer>
@@ -344,6 +362,6 @@
     { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
                    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }
   </script>
-  <script type="module" src="js/main.js?v=47"></script>
+  <script type="module" src="js/main.js?v=48"></script>
 </body>
 </html>

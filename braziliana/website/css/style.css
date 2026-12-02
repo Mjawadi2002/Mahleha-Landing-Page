@@ -797,3 +797,55 @@ h2, .visit__street, .sheet__links a span, .menu__tab { letter-spacing: -0.018em;
 .amb--ball { -webkit-mask-image: linear-gradient(180deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(180deg, transparent, #000 10%, #000 90%, transparent); }
 .reflect { display: block; width: min(560px, 90vw); height: 70px; margin-top: -10px; pointer-events: none; }
 @media (max-width: 900px) { .reflect { height: 54px; } }
+
+/* ---- Higgsfield videos and the clay logo ---- */
+.nav__brand img { width: 34px; height: auto; aspect-ratio: auto; border-radius: 0; box-shadow: none; object-fit: contain; filter: drop-shadow(0 2px 6px rgba(0,0,0,.45)); }
+.foot__brand img { width: 96px; height: auto; border-radius: 0; box-shadow: none; object-fit: contain; filter: drop-shadow(0 10px 24px rgba(255,61,110,.25)); }
+.hero__vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity 1.2s ease; pointer-events: none; }
+.hero__box.is-video .hero__vid { opacity: 1; }
+.hero__box.is-video > img { opacity: 0; transition: opacity 1.2s ease; }
+.hero__box.is-video .hero__mini-neon { transform: translate(-50%, -50%) rotate(var(--rot, 0deg)) skewY(var(--skew, 0deg)); font-size: var(--fs, 5.4cqw); }
+.foos__swap video.foos__clay { display: block; }
+.pages__clay video { width: 100%; height: 100%; object-fit: cover; border-radius: 20px; display: block; box-shadow: 0 30px 80px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.06); }
+.night__vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 40% 42%; transform: scale(1.3); opacity: 0; transition: opacity .6s; }
+.night__vid.is-live { opacity: 1; }
+
+.ch--tour { position: relative; height: 340svh; }
+.tour__pin { position: sticky; top: 0; height: 100svh; overflow: hidden; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: clamp(24px, 5vw, 80px);
+  padding: 0 clamp(20px, 7vw, 120px); }
+.tour__glow { position: absolute; inset: -10%; pointer-events: none;
+  background: radial-gradient(40% 50% at 72% 50%, rgba(255,61,110,.16), transparent 70%), radial-gradient(30% 40% at 20% 70%, rgba(255,190,120,.08), transparent 70%); }
+.tour__copy { position: relative; z-index: 1; max-width: 520px; padding: 0; }
+.tour__copy h2 { font-size: clamp(40px, 6vw, 88px); line-height: .95; margin: 0 0 16px; }
+.tour__copy > p { color: var(--muted, #b9c0dc); margin: 0 0 28px; }
+.tour__stops { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; counter-reset: s; }
+.tour__stops li { counter-increment: s; display: flex; align-items: baseline; gap: 12px; font: 600 clamp(17px, 1.6vw, 22px) var(--sans, sans-serif); color: rgba(255,255,255,.32); transition: color .4s, transform .4s; }
+.tour__stops li::before { content: "0" counter(s); font: 500 12px var(--sans, sans-serif); letter-spacing: .12em; color: rgba(255,255,255,.3); }
+.tour__stops li.is-on { color: #fff; transform: translateX(8px); }
+html[dir="rtl"] .tour__stops li.is-on { transform: translateX(-8px); }
+.tour__stops li.is-on::before { color: var(--pink); }
+.tour__frame { position: relative; z-index: 1; margin: 0; height: min(84svh, 860px); aspect-ratio: 9 / 16; }
+.tour__vid { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 26px; background: #0a0f28;
+  box-shadow: 0 40px 100px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.08), 0 0 60px rgba(255,61,110,.18); }
+.tour__bar { position: absolute; left: 18px; right: 18px; bottom: 16px; height: 3px; border-radius: 3px; background: rgba(255,255,255,.18); overflow: hidden; }
+.tour__bar b { display: block; height: 100%; width: 100%; background: var(--pink); transform-origin: left; transform: scaleX(0); }
+html[dir="rtl"] .tour__bar b { transform-origin: right; }
+.tour__frame figcaption { position: absolute; top: 14px; left: 14px; right: 14px; font: 500 11px var(--sans, sans-serif); letter-spacing: .04em; color: rgba(255,255,255,.75);
+  text-shadow: 0 1px 6px rgba(0,0,0,.8); }
+@media (max-width: 900px) {
+  .ch--tour { height: 300svh; }
+  .tour__pin { grid-template-columns: 1fr; grid-template-rows: auto 1fr; align-items: start; padding: 84px 20px 20px; gap: 14px; justify-items: center; }
+  .tour__copy { text-align: center; }
+  .tour__copy h2 { font-size: 40px; margin-bottom: 6px; }
+  .tour__copy > p { margin-bottom: 10px; font-size: 14px; }
+  .tour__stops { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 12px; }
+  .tour__stops li { font-size: 13px; gap: 4px; }
+  .tour__stops li::before { display: none; }
+  .tour__stops li.is-on { transform: none; }
+  .tour__frame { height: auto; width: auto; max-height: 100%; min-height: 0; align-self: stretch; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ch--tour { height: auto; }
+  .tour__pin { position: relative; height: auto; padding-block: 100px; }
+}
+.hero__box.is-video { aspect-ratio: 9 / 16; }
