@@ -1,0 +1,85 @@
+<template>
+  <style>
+    @font-face { font-family: "Bahn"; src: url("assets/fonts/bahnschrift.ttf"); font-weight: 300 700; font-stretch: 75% 100%; }
+    @font-face { font-family: "GeoI"; src: url("assets/fonts/georgiai.ttf"); font-style: italic; }
+    @font-face { font-family: "SegoeB"; src: url("assets/fonts/segoeuib.ttf"); font-weight: 700; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #F4DF2A; }
+    /* the soft yellow-green swirls behind the figure in the logo */
+    #s5-swirl { position: absolute; inset: 0; width: 1080px; height: 1350px; }
+    .s5-rod { position: absolute; left: -40px; width: 1160px; height: 14px; border-radius: 7px;
+      background: linear-gradient(180deg, #f4f4f4, #9a9a9a 60%, #5d5d5d); box-shadow: 0 4px 6px rgba(0,0,0,.2); }
+    .s5-men { position: absolute; left: 0; top: -38px; height: 90px; width: 1080px; }
+    .s5-man { position: absolute; top: 0; width: 40px; height: 90px; }
+    .s5-man i { position: absolute; left: 8px; top: 0; width: 24px; height: 24px; border-radius: 50%; background: #F1C9A5; }
+    .s5-man b { position: absolute; left: 4px; top: 22px; width: 32px; height: 50px; border-radius: 10px 10px 6px 6px; }
+    .s5-man u { position: absolute; left: 12px; top: 68px; width: 16px; height: 22px; background: #141414; border-radius: 3px; }
+    #s5-ball { position: absolute; left: 0; top: 1268px; width: 40px; height: 40px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fff, #e8e8e8 55%, #bdbdbd); box-shadow: 0 6px 8px rgba(0,0,0,.25); }
+    #s5-print { position: absolute; right: 130px; bottom: 120px; width: 600px; height: 800px; background: #fff;
+      padding: 22px 22px 92px; box-shadow: 0 30px 60px rgba(60,50,0,.35); }
+    #s5-photo { width: 100%; height: 100%; object-fit: cover; display: block; }
+    #s5-cap { position: absolute; left: 0; right: 0; bottom: 22px; text-align: center; font: 700 44px "Bahn"; font-stretch: 75%; color: #141414; }
+    #s5-cap span { display: inline-block; }
+    #s5-txt { position: absolute; left: 72px; right: 72px; top: 130px; color: #0F5A1F; }
+    .s5-kick { font: 700 28px "SegoeB"; letter-spacing: .24em; text-transform: uppercase; color: #B80D3E; }
+    .s5-h { font: 700 128px/0.9 "Bahn"; font-stretch: 75%; text-transform: uppercase; margin-top: 14px; }
+    .s5-en { font: italic 46px/1.2 "GeoI"; color: #141414; margin-top: 14px; }
+    #s5-count { position: absolute; top: 60px; right: 72px; font: 700 28px "SegoeB"; letter-spacing: .12em; color: #0F5A1F; }
+  </style>
+  <div id="root" data-composition-id="s5" data-width="1080" data-height="1350">
+    <svg id="s5-swirl" data-layout-allow-overflow viewBox="0 0 1080 1350">
+      <g fill="none" stroke-linecap="round">
+        <path class="s5-sw" d="M -80 980 C 200 760 520 900 760 700 S 1100 420 1200 360" stroke="#E3C914" stroke-width="150" />
+        <path class="s5-sw" d="M -80 1220 C 260 1020 600 1160 860 960 S 1120 720 1220 660" stroke="#C9C238" stroke-width="110" />
+        <path class="s5-sw" d="M -80 640 C 160 520 420 620 640 470 S 980 220 1180 160" stroke="#D9CB1E" stroke-width="80" />
+      </g>
+    </svg>
+    <!-- foosball rods behind the print, green = the logo, pink = the neon -->
+    <div class="s5-rod" id="s5-r1" style="top:560px"><div class="s5-men" id="s5-m1"></div></div>
+    <div class="s5-rod" id="s5-r2" style="top:860px"><div class="s5-men" id="s5-m2"></div></div>
+    <div class="s5-rod" id="s5-r3" style="top:1160px"><div class="s5-men" id="s5-m3"></div></div>
+    <div id="s5-ball"></div>
+    <div id="s5-print">
+      <img id="s5-photo" src="assets/foosball.png" alt="" />
+      <div id="s5-cap"><span id="s5-a">0</span> – <span id="s5-b">0</span></div>
+    </div>
+    <div id="s5-count">05 / 06</div>
+    <div id="s5-txt">
+      <div class="s5-kick" id="s5-kick">Foosball</div>
+      <div class="s5-h" id="s5-h">Ρεβάνς;</div>
+      <div class="s5-en" id="s5-en">Loser buys the next round.</div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const team = [["s5-m1", "#0F5A1F", [60, 1000]], ["s5-m2", "#FF2E63", [40, 230, 860, 1010]], ["s5-m3", "#0F5A1F", [70, 220, 880, 1000]]];
+      team.forEach(([id, c, xs]) => {
+        const row = document.getElementById(id);
+        xs.forEach((x) => { const m = document.createElement("div"); m.className = "s5-man"; m.style.left = x + "px"; m.innerHTML = `<i></i><b style="background:${c}"></b><u></u>`; row.appendChild(m); });
+      });
+      const tl = gsap.timeline({ paused: true });
+      // swirls draw in, then drift
+      gsap.utils.toArray(".s5-sw").forEach((p, i) => {
+        const L = p.getTotalLength();
+        tl.fromTo(p, { strokeDasharray: L, strokeDashoffset: L }, { strokeDashoffset: 0, duration: 1.2, ease: "power2.inOut" }, 0.05 + i * 0.15);
+      });
+      tl.fromTo("#s5-swirl", { x: 0 }, { x: -50, duration: 6, ease: "sine.inOut" }, 0);
+      // rods slide in from the side, players shuffle
+      tl.fromTo(["#s5-r1", "#s5-r2", "#s5-r3"], { x: -1200 }, { x: 0, duration: 0.8, ease: "expo.out", stagger: 0.1 }, 0.3);
+      [["#s5-m1", 50], ["#s5-m2", -60], ["#s5-m3", 45]].forEach(([s, d], i) => {
+        tl.fromTo(s, { x: 0 }, { x: d, duration: 0.45, ease: "power2.inOut", yoyo: true, repeat: 5 }, 1.2 + i * 0.12);
+      });
+      tl.fromTo("#s5-print", { y: 900, rotation: 14 }, { y: 0, rotation: 4, duration: 0.9, ease: "expo.out" }, 0.9);
+      // the shot: ball rolls in along the bottom and scores
+      tl.fromTo("#s5-ball", { x: -80, rotation: 0 }, { x: 1180, rotation: 900, duration: 1.1, ease: "power2.in" }, 3.4);
+      tl.set("#s5-a", { textContent: "1" }, 4.5);
+      tl.fromTo("#s5-a", { scale: 1.8, color: "#FF2E63" }, { scale: 1, color: "#141414", duration: 0.5, ease: "back.out(2)", immediateRender: false }, 4.5);
+      // copy
+      tl.fromTo("#s5-kick", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3, ease: "power4.out" }, 0.4);
+      tl.fromTo("#s5-h", { opacity: 0, filter: "blur(10px)", scale: 1.08 }, { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.5, ease: "expo.out", transformOrigin: "0% 50%" }, 0.6);
+      tl.fromTo("#s5-en", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.4, ease: "power4.out" }, 1.1);
+      tl.fromTo("#s5-count", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.3);
+      window.__timelines["s5"] = tl;
+    })();
+  </script>
+</template>

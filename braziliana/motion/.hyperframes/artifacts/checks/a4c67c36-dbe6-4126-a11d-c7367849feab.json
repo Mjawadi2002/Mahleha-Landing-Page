@@ -1,0 +1,1050 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 7
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 21,
+    "findings": [
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 2,
+        "selector": "#s1-cam",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -64.42,
+          "top": -54.97,
+          "right": 1144.42,
+          "bottom": 1456.08,
+          "width": 1208.84,
+          "height": 1511.06
+        },
+        "containerSelector": "#s1 > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1350,
+          "width": 1080,
+          "height": 1350
+        },
+        "overflow": {
+          "left": 64.42,
+          "right": 64.42,
+          "top": 54.97,
+          "bottom": 106.08
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/s1-cover.html",
+        "bbox": {
+          "x": -64.42,
+          "y": -54.97,
+          "width": 1208.84,
+          "height": 1511.06
+        },
+        "firstSeen": 2,
+        "lastSeen": 2,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          2
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 6,
+        "selector": "#s2-cap",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 327.52,
+          "top": -271.76,
+          "right": 602.84,
+          "bottom": -174.94,
+          "width": 275.32,
+          "height": 96.82
+        },
+        "containerSelector": "#root",
+        "text": "click · click · click",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1350,
+          "width": 1080,
+          "height": 1350
+        },
+        "overflow": {
+          "top": 271.76
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/s2-booth.html",
+        "bbox": {
+          "x": 327.52,
+          "y": -271.76,
+          "width": 275.32,
+          "height": 96.82
+        },
+        "firstSeen": 6,
+        "lastSeen": 6,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          6
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 6,
+        "selector": "#s2-print",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 61.05,
+          "top": -938.27,
+          "right": 738.95,
+          "bottom": -121.73,
+          "width": 677.9,
+          "height": 816.54
+        },
+        "containerSelector": "#s2 > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1350,
+          "width": 1080,
+          "height": 1350
+        },
+        "overflow": {
+          "top": 938.27
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/s2-booth.html",
+        "bbox": {
+          "x": 61.05,
+          "y": -938.27,
+          "width": 677.9,
+          "height": 816.54
+        },
+        "firstSeen": 6,
+        "lastSeen": 6,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          6
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 14,
+        "selector": "#s3-stair",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -70.3,
+          "top": 472.43,
+          "right": 1112.7,
+          "bottom": 1095.65,
+          "width": 1183,
+          "height": 623.22
+        },
+        "containerSelector": "#s3 > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1350,
+          "width": 1080,
+          "height": 1350
+        },
+        "overflow": {
+          "left": 70.3,
+          "right": 32.7
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/s3-nook.html",
+        "bbox": {
+          "x": -70.3,
+          "y": 472.43,
+          "width": 1183,
+          "height": 623.22
+        },
+        "firstSeen": 14,
+        "lastSeen": 14,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          14
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 14,
+        "selector": "#s3-stair",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": -70.3,
+          "top": 472.43,
+          "right": 1112.7,
+          "bottom": 1095.65,
+          "width": 1183,
+          "height": 623.22
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1350,
+          "width": 1080,
+          "height": 1350
+        },
+        "overflow": {
+          "left": 70.3,
+          "right": 32.7
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/s3-nook.html",
+        "bbox": {
+          "x": -70.3,
+          "y": 472.43,
+          "width": 1183,
+          "height": 623.22
+        },
+        "firstSeen": 14,
+        "lastSeen": 14,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          14
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 18,
+        "selector": "#s4-cap",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": -354.7,
+          "top": 761.24,
+          "right": -152.95,
+          "bottom": 835.93,
+          "width": 201.75,
+          "height": 74.69
+        },
+        "containerSelector": "#root",
+        "text": "όλη η παρέα",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1350,
+          "width": 1080,
+          "height": 1350
+        },
+        "overflow": {
+          "left": 354.7
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/s4-table.html",
+        "bbox": {
+          "x": -354.7,
+          "y": 761.24,
+          "width": 201.75,
+          "height": 74.69
+        },
+        "firstSeen": 18,
+        "lastSeen": 18,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          18
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 18,
+        "selector": "#s4-print",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -650,
+          "top": 67,
+          "right": 30,
+          "bottom": 893,
+          "width": 679.99,
+          "height": 826
+        },
+        "containerSelector": "#s4 > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1350,
+          "width": 1080,
+          "height": 1350
+        },
+        "overflow": {
+          "left": 650
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/s4-table.html",
+        "bbox": {
+          "x": -650,
+          "y": 67,
+          "width": 679.99,
+          "height": 826
+        },
+        "firstSeen": 18,
+        "lastSeen": 18,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          18
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 18,
+        "selector": "#s4-print",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": -650,
+          "top": 67,
+          "right": 30,
+          "bottom": 893,
+          "width": 679.99,
+          "height": 826
+        },
+        "containerSelector": "#s4 > div:nth-of-type(1)",
+        "text": "όλη η παρέα",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1350,
+          "width": 1080,
+          "height": 1350
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/s4-table.html",
+        "bbox": {
+          "x": -650,
+          "y": 67,
+          "width": 679.99,
+          "height": 826
+        },
+        "firstSeen": 18,
+        "lastSeen": 18,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          18
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 22,
+        "selector": "#s4-warm",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 520,
+          "top": -120,
+          "right": 1280,
+          "bottom": 780,
+          "width": 760,
+          "height": 900
+        },
+        "containerSelector": "#s4 > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1350,
+          "width": 1080,
+          "height": 1350
+        },
+        "overflow": {
+          "right": 200,
+          "top": 120
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/s4-table.html",
+        "bbox": {
+          "x": 520,
+          "y": -120,
+          "width": 760,
+          "height": 900
+        },
+        "firstSeen": 22,
+        "lastSeen": 22,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          22
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 22,
+        "selector": "#s4-h3 > div:nth-of-type(2)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 849.67,
+          "top": 194.9,
+          "right": 1149.87,
+          "bottom": 495.1,
+          "width": 300.2,
+          "height": 300.2
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1350,
+          "width": 1080,
+          "height": 1350
+        },
+        "overflow": {
+          "right": 69.87
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/s4-table.html",
+        "bbox": {
+          "x": 849.67,
+          "y": 194.9,
+          "width": 300.2,
+          "height": 300.2
+        },
+        "firstSeen": 22,
+        "lastSeen": 22,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          22
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 26,
+        "selector": "#s5-r1",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -40,
+          "top": 560,
+          "right": 1120,
+          "bottom": 574,
+          "width": 1160,
+          "height": 14
+        },
+        "containerSelector": "#s5 > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1350,
+          "width": 1080,
+          "height": 1350
+        },
+        "overflow": {
+          "left": 40,
+          "right": 40
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/s5-foosball.html",
+        "bbox": {
+          "x": -40,
+          "y": 560,
+          "width": 1160,
+          "height": 14
+        },
+        "firstSeen": 26,
+        "lastSeen": 26,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          26
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 26,
+        "selector": "#s5-r2",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -40,
+          "top": 860,
+          "right": 1120,
+          "bottom": 874,
+          "width": 1160,
+          "height": 14
+        },
+        "containerSelector": "#s5 > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1350,
+          "width": 1080,
+          "height": 1350
+        },
+        "overflow": {
+          "left": 40,
+          "right": 40
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/s5-foosball.html",
+        "bbox": {
+          "x": -40,
+          "y": 860,
+          "width": 1160,
+          "height": 14
+        },
+        "firstSeen": 26,
+        "lastSeen": 26,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          26
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 26,
+        "selector": "#s5-r3",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -40,
+          "top": 1160,
+          "right": 1120,
+          "bottom": 1174,
+          "width": 1160,
+          "height": 14
+        },
+        "containerSelector": "#s5 > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1350,
+          "width": 1080,
+          "height": 1350
+        },
+        "overflow": {
+          "left": 40,
+          "right": 40
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/s5-foosball.html",
+        "bbox": {
+          "x": -40,
+          "y": 1160,
+          "width": 1160,
+          "height": 14
+        },
+        "firstSeen": 26,
+        "lastSeen": 26,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          26
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 26,
+        "selector": "#s5-ball",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -80,
+          "top": 1268,
+          "right": -40,
+          "bottom": 1308,
+          "width": 40,
+          "height": 40
+        },
+        "containerSelector": "#s5 > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1350,
+          "width": 1080,
+          "height": 1350
+        },
+        "overflow": {
+          "left": 80
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/s5-foosball.html",
+        "bbox": {
+          "x": -80,
+          "y": 1268,
+          "width": 40,
+          "height": 40
+        },
+        "firstSeen": 26,
+        "lastSeen": 26,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          26
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 26,
+        "selector": "#s5-m1",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": -37.81,
+          "top": 522,
+          "right": 1042.19,
+          "bottom": 612,
+          "width": 1080,
+          "height": 90
+        },
+        "containerSelector": "#s5-r1",
+        "text": "",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": -40,
+          "top": 560,
+          "right": 1120,
+          "bottom": 574,
+          "width": 1160,
+          "height": 14
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/s5-foosball.html",
+        "bbox": {
+          "x": -37.81,
+          "y": 522,
+          "width": 1080,
+          "height": 90
+        },
+        "firstSeen": 26,
+        "lastSeen": 26,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          26
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 26,
+        "selector": "#s5-m2",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": -68.04,
+          "top": 822,
+          "right": 1011.96,
+          "bottom": 912,
+          "width": 1080,
+          "height": 90
+        },
+        "containerSelector": "#s5-r2",
+        "text": "",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": -40,
+          "top": 860,
+          "right": 1120,
+          "bottom": 874,
+          "width": 1160,
+          "height": 14
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/s5-foosball.html",
+        "bbox": {
+          "x": -68.04,
+          "y": 822,
+          "width": 1080,
+          "height": 90
+        },
+        "firstSeen": 26,
+        "lastSeen": 26,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          26
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 26,
+        "selector": "#s5-m3",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 2.37,
+          "top": 1122,
+          "right": 1082.37,
+          "bottom": 1212,
+          "width": 1080,
+          "height": 90
+        },
+        "containerSelector": "#s5-r3",
+        "text": "",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": -40,
+          "top": 1160,
+          "right": 1120,
+          "bottom": 1174,
+          "width": 1160,
+          "height": 14
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/s5-foosball.html",
+        "bbox": {
+          "x": 2.37,
+          "y": 1122,
+          "width": 1080,
+          "height": 90
+        },
+        "firstSeen": 26,
+        "lastSeen": 26,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          26
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 26,
+        "selector": "#s5-r1",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": -40,
+          "top": 560,
+          "right": 1120,
+          "bottom": 574,
+          "width": 1160,
+          "height": 14
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1350,
+          "width": 1080,
+          "height": 1350
+        },
+        "overflow": {
+          "left": 40,
+          "right": 40
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/s5-foosball.html",
+        "bbox": {
+          "x": -40,
+          "y": 560,
+          "width": 1160,
+          "height": 14
+        },
+        "firstSeen": 26,
+        "lastSeen": 26,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          26
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 26,
+        "selector": "#s5-r2",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": -40,
+          "top": 860,
+          "right": 1120,
+          "bottom": 874,
+          "width": 1160,
+          "height": 14
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1350,
+          "width": 1080,
+          "height": 1350
+        },
+        "overflow": {
+          "left": 40,
+          "right": 40
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/s5-foosball.html",
+        "bbox": {
+          "x": -40,
+          "y": 860,
+          "width": 1160,
+          "height": 14
+        },
+        "firstSeen": 26,
+        "lastSeen": 26,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          26
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 26,
+        "selector": "#s5-r3",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": -40,
+          "top": 1160,
+          "right": 1120,
+          "bottom": 1174,
+          "width": 1160,
+          "height": 14
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1350,
+          "width": 1080,
+          "height": 1350
+        },
+        "overflow": {
+          "left": 40,
+          "right": 40
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/s5-foosball.html",
+        "bbox": {
+          "x": -40,
+          "y": 1160,
+          "width": 1160,
+          "height": 14
+        },
+        "firstSeen": 26,
+        "lastSeen": 26,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          26
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 34,
+        "selector": "#s6-badge > img:nth-of-type(1)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 422.4,
+          "top": 247.4,
+          "right": 657.6,
+          "bottom": 482.6,
+          "width": 235.2,
+          "height": 235.2
+        },
+        "containerSelector": "#s6-badge",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 425,
+          "top": 250,
+          "right": 655,
+          "bottom": 480,
+          "width": 230,
+          "height": 230
+        },
+        "overflow": {
+          "left": 2.6,
+          "right": 2.6,
+          "top": 2.6,
+          "bottom": 2.6
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "hf-media-6",
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/s6-visit.html",
+        "bbox": {
+          "x": 422.4,
+          "y": 247.4,
+          "width": 235.2,
+          "height": 235.2
+        },
+        "firstSeen": 34,
+        "lastSeen": 34,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          34
+        ]
+      }
+    ],
+    "duration": 36,
+    "samples": [
+      2,
+      6,
+      10,
+      14,
+      18,
+      22,
+      26,
+      30,
+      34
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 21,
+    "truncated": false
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      2,
+      10,
+      18,
+      26,
+      34
+    ],
+    "checked": 27,
+    "passed": 27
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "film_silent",
+        "severity": "warning",
+        "message": "This 36 s film has no sound source (no <audio>, no <video> with sound): add a music bed and sounds on the visible actions unless the person asked for silence; see references/sound.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 288
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "audio_none",
+        "severity": "info",
+        "message": "The film has no sound: no clip in it plays audio.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      }
+    ]
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

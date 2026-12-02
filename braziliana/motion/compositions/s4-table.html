@@ -1,0 +1,68 @@
+<template>
+  <style>
+    @font-face { font-family: "Bahn"; src: url("assets/fonts/bahnschrift.ttf"); font-weight: 300 700; font-stretch: 75% 100%; }
+    @font-face { font-family: "GeoI"; src: url("assets/fonts/georgiai.ttf"); font-style: italic; }
+    @font-face { font-family: "SegoeB"; src: url("assets/fonts/segoeuib.ttf"); font-weight: 700; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: linear-gradient(180deg, #2747B0 0%, #1F3C9E 60%, #182F84 100%); }
+    /* warm light the bulbs throw on the blue wall */
+    #s4-warm { position: absolute; left: 520px; top: -120px; width: 760px; height: 900px; border-radius: 50%;
+      background: radial-gradient(closest-side, rgba(255,196,110,.42), rgba(255,196,110,0)); opacity: 0; }
+    .s4-hang { position: absolute; top: 0; width: 80px; margin-left: -40px; transform-origin: 50% 0; }
+    .s4-wire { position: absolute; left: 39px; top: 0; width: 3px; background: #0d0d0d; }
+    .s4-bulb { position: absolute; left: 0; width: 80px; height: 130px; }
+    .s4-halo { position: absolute; left: -110px; width: 300px; height: 300px; border-radius: 50%;
+      background: radial-gradient(closest-side, rgba(255,214,140,.95), rgba(255,170,60,.35) 45%, rgba(255,170,60,0)); opacity: 0; }
+    #s4-print { position: absolute; left: 110px; top: 110px; width: 560px; height: 740px; background: #fff;
+      padding: 22px 22px 92px; box-shadow: 0 30px 60px rgba(0,0,0,.4); }
+    #s4-photo { width: 100%; height: 100%; object-fit: cover; display: block; }
+    #s4-cap { position: absolute; left: 0; right: 0; bottom: 26px; text-align: center; font: italic 36px "GeoI"; color: #141414; }
+    #s4-txt { position: absolute; right: 72px; left: 72px; bottom: 140px; text-align: right; color: #fff; }
+    .s4-kick { font: 700 28px "SegoeB"; letter-spacing: .24em; text-transform: uppercase; color: #F4DF2A; }
+    .s4-h { font: 700 112px/0.9 "Bahn"; font-stretch: 75%; text-transform: uppercase; margin-top: 16px; }
+    .s4-h span { display: inline-block; }
+    .s4-en { font: italic 46px/1.2 "GeoI"; color: #cfd9ff; margin-top: 18px; }
+    #s4-count { position: absolute; top: 60px; right: 72px; font: 700 28px "SegoeB"; letter-spacing: .12em; color: #fff; }
+  </style>
+  <div id="root" data-composition-id="s4" data-width="1080" data-height="1350">
+    <div id="s4-warm"></div>
+    <!-- hanging Edison bulbs on black wires, as over the long table -->
+    <div class="s4-hang" id="s4-h1" style="left:800px"><div class="s4-wire" style="height:300px"></div><div class="s4-halo" style="top:255px"></div><svg class="s4-bulb" style="top:290px" viewBox="0 0 80 130"><rect x="28" y="0" width="24" height="26" rx="3" fill="#2a2a2a"/><path d="M40 26 C 8 34 6 82 26 104 L 54 104 C 74 82 72 34 40 26 Z" fill="rgba(255,236,190,.55)" stroke="rgba(255,255,255,.5)" stroke-width="2"/><path d="M33 98 L 33 62 Q 40 50 47 62 L 47 98" fill="none" stroke="#ffb347" stroke-width="2.5"/></svg></div>
+    <div class="s4-hang" id="s4-h2" style="left:905px"><div class="s4-wire" style="height:420px"></div><div class="s4-halo" style="top:375px"></div><svg class="s4-bulb" style="top:410px" viewBox="0 0 80 130"><rect x="28" y="0" width="24" height="26" rx="3" fill="#2a2a2a"/><path d="M40 26 C 8 34 6 82 26 104 L 54 104 C 74 82 72 34 40 26 Z" fill="rgba(255,236,190,.55)" stroke="rgba(255,255,255,.5)" stroke-width="2"/><path d="M33 98 L 33 62 Q 40 50 47 62 L 47 98" fill="none" stroke="#ffb347" stroke-width="2.5"/></svg></div>
+    <div class="s4-hang" id="s4-h3" style="left:1000px"><div class="s4-wire" style="height:240px"></div><div class="s4-halo" style="top:195px"></div><svg class="s4-bulb" style="top:230px" viewBox="0 0 80 130"><rect x="28" y="0" width="24" height="26" rx="3" fill="#2a2a2a"/><path d="M40 26 C 8 34 6 82 26 104 L 54 104 C 74 82 72 34 40 26 Z" fill="rgba(255,236,190,.55)" stroke="rgba(255,255,255,.5)" stroke-width="2"/><path d="M33 98 L 33 62 Q 40 50 47 62 L 47 98" fill="none" stroke="#ffb347" stroke-width="2.5"/></svg></div>
+    <div id="s4-print">
+      <img id="s4-photo" src="assets/table.png" alt="" />
+      <div id="s4-cap">όλη η παρέα</div>
+    </div>
+    <div id="s4-count">04 / 06</div>
+    <div id="s4-txt">
+      <div class="s4-kick" id="s4-kick">The long table</div>
+      <div class="s4-h"><span class="s4-w">Ένα</span> <span class="s4-w">τραπέζι</span><br /><span class="s4-w">για</span> <span class="s4-w">όλους.</span></div>
+      <div class="s4-en" id="s4-en">Room for the whole crew, and then some.</div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      // bulbs drop in on their wires and settle with a little swing
+      tl.fromTo(["#s4-h1", "#s4-h2", "#s4-h3"], { y: -600, rotation: 0 }, { y: 0, duration: 1.1, ease: "elastic.out(1, 0.55)", stagger: 0.14 }, 0.1);
+      [["#s4-h1", 2.2, 0], ["#s4-h2", -1.8, 0.2], ["#s4-h3", 2.6, 0.4]].forEach(([s, a, d]) => {
+        tl.fromTo(s, { rotation: 0 }, { rotation: a, duration: 1.3, ease: "sine.inOut", yoyo: true, repeat: 3 }, 1.1 + d);
+      });
+      // they switch on one after another, with a stutter
+      const halos = gsap.utils.toArray(".s4-halo");
+      halos.forEach((h, i) => {
+        const t0 = 1.3 + i * 0.35;
+        tl.fromTo(h, { opacity: 0 }, { opacity: 0.9, duration: 0.05 }, t0);
+        tl.set(h, { opacity: 0.2 }, t0 + 0.08);
+        tl.to(h, { opacity: 1, duration: 0.25, ease: "power2.out" }, t0 + 0.16);
+      });
+      tl.fromTo("#s4-warm", { opacity: 0 }, { opacity: 1, duration: 1.4, ease: "power2.out" }, 1.4);
+      tl.fromTo("#s4-print", { x: -700, rotation: -10 }, { x: 0, rotation: -3, duration: 0.9, ease: "expo.out" }, 0.5);
+      tl.fromTo("#s4-kick", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3, ease: "power4.out" }, 1.5);
+      tl.fromTo(".s4-w", { opacity: 0, filter: "blur(8px)", y: 18 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.5, ease: "expo.out", stagger: 0.09 }, 1.7);
+      tl.fromTo("#s4-en", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.4, ease: "power4.out" }, 2.3);
+      tl.fromTo("#s4-count", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.3);
+      window.__timelines["s4"] = tl;
+    })();
+  </script>
+</template>

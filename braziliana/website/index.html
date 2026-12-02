@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Βραζιλιάνα · Καφέ μπαρ στα Άνω Πετράλωνα</title>
+  <meta name="description" content="Βραζιλιάνα: καφές, brunch, φαγητό και κοκτέιλ όλη μέρα στην Πλατεία Μερκούρη, Αρκάδων 4, Άνω Πετράλωνα, Αθήνα." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0c1435" />
+  <meta property="og:title" content="Βραζιλιάνα" />
+  <meta property="og:description" content="Καφές, brunch, φαγητό και κοκτέιλ, όλη μέρα, στην Πλατεία Μερκούρη." />
+  <meta property="og:image" content="assets/img/neon.jpg" />
+  <link rel="icon" href="assets/img/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700;800&family=Comfortaa:wght@300;400&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="assets/img/neon.jpg" />
+  <link rel="stylesheet" href="css/style.css?v=45" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BarOrPub","name":"Βραζιλιάνα (Braziliana)","image":"assets/img/neon.jpg",
+   "address":{"@type":"PostalAddress","streetAddress":"Αρκάδων 4, Πλατεία Μερκούρη","addressLocality":"Άνω Πετράλωνα, Αθήνα","postalCode":"118 52","addressCountry":"GR"},
+   "telephone":"+30 211 710 8428","servesCuisine":"Coffee, brunch, food, cocktails",
+   "sameAs":["https://www.instagram.com/brazilianabar/","https://www.facebook.com/141907829240193"]}
+  </script>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="glow-cursor" id="glowCursor" aria-hidden="true"></div>
+
+  <div class="loader" id="loader" aria-hidden="true"><span class="loader__neon" data-en="Braziliana">Βραζιλιάνα</span></div>
+
+  <header class="nav" id="nav">
+    <a class="nav__brand" href="#top">
+      <img src="assets/img/logo.png" alt="" width="40" height="40" />
+      <span data-en="Braziliana">Βραζιλιάνα</span>
+    </a>
+    <nav class="nav__links" aria-label="Menu">
+      <a href="#place" data-en="The place">Ο χώρος</a>
+      <a href="#menu" data-en="Menu">Μενού</a>
+      <a href="#evenings" data-en="Evenings">Βραδιές</a>
+      <a href="#visit" data-en="Visit">Έλα</a>
+    </nav>
+    <div class="lang" id="langWrap">
+      <button class="lang__btn" id="lang" aria-haspopup="listbox" aria-expanded="false">
+        <span class="flag" id="langFlag"></span><span id="langShort">EL</span>
+        <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg>
+      </button>
+      <ul class="lang__menu" id="langMenu" role="listbox" hidden></ul>
+    </div>
+    <button class="nav__burger" id="burger" aria-expanded="false" aria-controls="sheet" aria-label="Μενού" data-label-en="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <!-- phone menu: every chapter one tap away -->
+  <div class="sheet" id="sheet" hidden>
+    <nav class="sheet__links" aria-label="Menu">
+      <a href="#top"><i>01</i><span data-en="Braziliana">Βραζιλιάνα</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="#place"><i>02</i><span data-en="The place">Ο χώρος</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="#menu"><i>03</i><span data-en="Menu">Μενού</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="#evenings"><i>04</i><span data-en="Evenings">Βραδιές</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="#visit"><i>05</i><span data-en="Visit">Έλα</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </nav>
+    <div class="sheet__foot">
+      <a href="tel:+302117108428"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.6l1.4 4-2 1.4a11 11 0 0 0 6.5 6.5l1.4-2 4 1.4v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/></svg>211 710 8428</a>
+      <a href="https://www.instagram.com/brazilianabar/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/></svg>Instagram</a>
+      <a href="https://www.facebook.com/141907829240193" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H8.8v3h2.6V21"/></svg>Facebook</a>
+    </div>
+  </div>
+
+  <ol class="day" id="day" aria-hidden="true">
+    <li data-k="morning" data-en="Morning">Πρωί</li>
+    <li data-k="noon" data-en="Noon">Μεσημέρι</li>
+    <li data-k="afternoon" data-en="Afternoon">Απόγευμα</li>
+    <li data-k="evening" data-en="Evening">Βράδυ</li>
+    <li data-k="night" data-en="Night">Νύχτα</li>
+  </ol>
+
+  <main id="top">
+    <!-- HERO: fairy-light strings simulated as real ropes -->
+    <section class="hero" id="hero">
+      <canvas class="hero__gl" id="rope" aria-hidden="true"></canvas>
+      <div class="hero__sky" aria-hidden="true"></div>
+      <div class="hero__diorama" id="diorama">
+        <div class="hero__box">
+          <img src="assets/hf/hero-diorama.webp" alt="" width="781" height="1400" fetchpriority="high" />
+          <span class="hero__mini-neon" data-en="Braziliana" aria-hidden="true">Βραζιλιάνα</span>
+          <div class="spots" id="spots"></div>
+        </div>
+      </div>
+      <div class="hero__copy">
+        <p class="now" id="now" aria-live="polite"><i class="now__dot"></i><span class="now__state"></span><span class="now__sep">·</span><span class="now__clock"></span></p>
+        <h1 class="neon" id="heroTitle" data-en="Braziliana">Βραζιλιάνα</h1>
+        <p class="hero__phase" id="phase"></p>
+        <p class="hero__sub" data-en="Coffee, brunch, food and cocktails. All day, on Plateia Merkouri in Ano Petralona.">Καφές, brunch, φαγητό και κοκτέιλ. Όλη μέρα, στην Πλατεία Μερκούρη στα Άνω Πετράλωνα.</p>
+        <div class="hero__ctas">
+          <a class="btn btn--primary" href="#menu" data-en="See the menu">Δες το μενού</a>
+          <a class="btn btn--glass" href="#visit" data-en="How to get here">Πώς θα έρθεις</a>
+        </div>
+      </div>
+      <p class="hero__hint" data-en="Move your cursor through the lights.">Πέρασε τον κέρσορα μέσα από τα φωτάκια.</p>
+      <div class="cue" aria-hidden="true"><i></i></div>
+    </section>
+
+    <!-- a moving band of what's on, speed follows the scroll -->
+    <div class="marquee" id="marquee" aria-hidden="true"><div class="marquee__track" id="marqueeTrack"></div></div>
+
+    <!-- MORNING: the round window opens to the room -->
+    <section class="ch--morning" id="place" data-time="morning">
+      <div class="morning__pin">
+        <div class="morning__ambient" aria-hidden="true"><img src="assets/img/table.png" alt="" /></div>
+        <figure class="morning__frame">
+          <img src="assets/img/table.png" alt="Το εσωτερικό της Βραζιλιάνας με το μακρύ τραπέζι και τα τζάμια προς τον δρόμο" />
+        </figure>
+        <div class="morning__copy wrap">
+          <h2 data-en="In the morning, the door is open.">Το πρωί, η πόρτα είναι ανοιχτή.</h2>
+          <p data-en="Light pours in through the front windows. Outside, the neighbourhood wakes up.">Το φως μπαίνει από τα τζάμια. Απ' έξω, η γειτονιά ξυπνάει.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- NOON: the long table -->
+    <section class="sec ch--table" data-time="noon">
+      <div class="wrap table__grid">
+        <div class="table__copy">
+          <h2 data-en="One long table for the whole crew.">Ένα μακρύ τραπέζι για όλη την παρέα.</h2>
+          <p data-en="Wood and benches, bulbs hanging on black wires, paintings on the walls.">Ξύλο και πάγκοι, λάμπες που κρέμονται από μαύρα σύρματα, πίνακες στους τοίχους.</p>
+        </div>
+        <div class="table__media">
+          <div class="bulbs" aria-hidden="true"><i></i><i></i><i></i></div>
+          <img class="table__img" src="assets/img/table.png" alt="Το μακρύ ξύλινο τραπέζι με τους πάγκους και τις κρεμαστές λάμπες" loading="lazy" />
+          <canvas class="sun" id="sun" aria-hidden="true"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- MENU: four real categories, sample items -->
+    <section class="menu" id="menu" data-time="noon">
+      <div class="menu__pin">
+        <div class="menu__glow" aria-hidden="true"></div>
+        <div class="wrap menu__grid">
+          <div class="menu__head">
+            <h2 data-en="What are you having?">Τι θα πάρεις;</h2>
+            <div class="menu__tabs" role="tablist" id="menuTabs"></div>
+            <p class="menu__note" data-en="Prices from the menu posted on Google Maps. They may have changed.">Τιμές από τον κατάλογο που έχει αναρτηθεί στο Google Maps. Μπορεί να έχουν αλλάξει.</p>
+          </div>
+          <div class="menu__stage">
+            <div class="menu__art">
+              <svg class="menu__icon" id="menuIcon" viewBox="0 0 120 120" aria-hidden="true"></svg>
+              <img class="menu__clay" id="menuClay" alt="" hidden />
+            </div>
+            <div class="menu__board" id="menuBoard" role="tabpanel" aria-live="polite"></div>
+          </div>
+        </div>
+        <div class="menu__progress" aria-hidden="true"><i id="menuProgress"></i></div>
+      </div>
+    </section>
+
+    <!-- AFTERNOON: the tile wall under the stairs -->
+    <section class="sec ch--stairs" data-time="afternoon">
+      <div class="stairs__wall" id="tiles" aria-hidden="true"></div>
+      <div class="wrap stairs__inner">
+        <div class="stairs__copy">
+          <h2 data-en="Under the stairs, a shelf of books.">Κάτω από τη σκάλα, ένα ράφι με βιβλία.</h2>
+          <p data-en="Red, blue, black and white tiles. A round table. No hurry.">Πλακάκια κόκκινα, μπλε, μαύρα και άσπρα. Ένα στρογγυλό τραπέζι. Καμία βιασύνη.</p>
+        </div>
+        <figure class="print print--stairs">
+          <img src="assets/img/nook.png" alt="Η γωνιά κάτω από τη σκάλα με τα χρωματιστά πλακάκια, τα βιβλία και ένα στρογγυλό τραπέζι" loading="lazy" />
+        </figure>
+      </div>
+    </section>
+
+    <!-- AFTERNOON: the photo booth -->
+    <section class="sec ch--booth" data-time="afternoon">
+      <div class="wrap booth">
+        <div class="booth__stage">
+          <figure class="booth__machine">
+            <img src="assets/img/booth.png" alt="Ο φωτογραφικός θάλαμος με την κουρτίνα και τη φωτεινή επιγραφή PHOTOS" loading="lazy" />
+            <div class="curtain" aria-hidden="true"><i></i><i></i></div>
+            <div class="booth__count" id="count" aria-hidden="true"></div>
+          </figure>
+          <div class="strip" id="strip" aria-live="polite">
+            <div class="strip__frames">
+              <img src="assets/hf/hero-tall.webp" alt="" loading="lazy" style="object-position:50% 46%" /><img src="assets/hf/booth.webp" alt="" loading="lazy" style="object-position:50% 40%" /><img src="assets/hf/foos.webp" alt="" loading="lazy" style="object-position:50% 52%" /><img src="assets/hf/coffee.webp" alt="" loading="lazy" />
+            </div>
+            <span class="strip__label" id="stripLabel"></span>
+          </div>
+        </div>
+        <div class="booth__side">
+          <h2 data-en="A real photo booth, by the bar.">Ένας αληθινός φωτογραφικός θάλαμος.</h2>
+          <ol class="booth__steps">
+            <li data-en="Insert coin">Κέρμα</li>
+            <li data-en="Push the button">Κουμπί</li>
+            <li data-en="Take your photo">Φωτογραφία</li>
+          </ol>
+          <div class="booth__btns">
+            <button class="btn btn--primary booth__btn" id="shoot" data-en="Push the button">Πάτα το κουμπί</button>
+            <button class="btn btn--glass booth__cam" id="boothCam" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.8l1.4-2h4.6l1.4 2h1.8A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.6"/></svg><span></span></button>
+          </div>
+        </div>
+      </div>
+      <div class="flash" id="flash" aria-hidden="true"></div>
+    </section>
+
+    <!-- EVENING: foosball -->
+    <section class="sec ch--foos" data-time="evening">
+      <div class="rods" aria-hidden="true">
+        <div class="rod" data-dir="1"><span></span><span></span><span></span><span></span></div>
+        <div class="rod" data-dir="-1"><span></span><span></span><span></span><span></span><span></span></div>
+        <div class="rod" data-dir="1"><span></span><span></span><span></span></div>
+      </div>
+      <div class="wrap foos">
+        <figure class="print print--foos">
+          <div class="foos__swap">
+            <img src="assets/img/foosball.png" alt="Το ποδοσφαιράκι δίπλα στον μπλε τοίχο" loading="lazy" />
+            <img class="foos__clay" src="assets/hf/foos.webp" alt="" loading="lazy" />
+            <i class="foos__ball" aria-hidden="true"></i>
+          </div>
+          <figcaption class="score"><b id="scoreA">0</b><span>-</span><b>0</b></figcaption>
+        </figure>
+        <div class="foos__copy">
+          <h2 data-en="Rematch?">Ρεβάνς;</h2>
+          <p data-en="The foosball table waits by the blue wall.">Το ποδοσφαιράκι περιμένει δίπλα στον μπλε τοίχο.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- EVENING: paper pages simulation -->
+    <section class="ch--pages" id="evenings" data-time="evening">
+      <div class="pages__pin">
+        <canvas class="pages__gl" id="ink" aria-hidden="true"></canvas>
+        <figure class="pages__clay" id="clayWord" aria-hidden="true">
+          <img src="assets/hf/poiisi.webp" alt="" loading="lazy" />
+          <figcaption data-en="Poetry">Ποίηση</figcaption>
+        </figure>
+        <div class="pages__copy wrap">
+          <h2 class="pages__title" data-en="In the evenings, words take shape.">Τα βράδια, οι λέξεις παίρνουν μορφή.</h2>
+          <p class="pages__line" data-en="Book launches, poetry nights, stories for kids.">Παρουσιάσεις βιβλίων, βραδιές ποίησης, ιστορίες για παιδιά.</p>
+          <p class="pages__hint" data-en="Stir the ink.">Ανακάτεψε το μελάνι.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- EVENTS: tickets that slide past as you scroll -->
+    <section class="events" data-time="evening" aria-labelledby="eventsTitle">
+      <div class="events__pin">
+        <div class="events__marquee" aria-hidden="true">
+          <div class="marquee__row"><span data-en="Books · Poetry · Stories · Exhibitions ·">Βιβλία · Ποίηση · Ιστορίες · Εκθέσεις ·</span><span data-en="Books · Poetry · Stories · Exhibitions ·">Βιβλία · Ποίηση · Ιστορίες · Εκθέσεις ·</span><span data-en="Books · Poetry · Stories · Exhibitions ·">Βιβλία · Ποίηση · Ιστορίες · Εκθέσεις ·</span></div>
+        </div>
+        <div class="events__head wrap">
+          <h2 id="eventsTitle" data-en="Recently at Braziliana">Πρόσφατα στη Βραζιλιάνα</h2>
+        </div>
+        <div class="events__track" id="track">
+          <article class="ticket">
+            <div class="ticket__stub"><time datetime="2026-11-26T19:30"><b>26</b><span data-en="Nov">Νοε</span></time><em data-en="Thu 19:30">Πέμ 19:30</em></div>
+            <figure class="ticket__poster"><img src="assets/img/events/lekseis.jpg" alt="Αφίσα: Λέξεις από λάσπη, Σπύρος Τσίκνας, Πέμπτη 26 Νοεμβρίου 2026, 19:30, Βραζιλιάνα" loading="lazy" /></figure>
+            <div class="ticket__body">
+              <span class="ticket__kind" data-en="Poetry">Ποίηση</span>
+              <h3>«Λέξεις από λάσπη»</h3>
+              <p data-en="Poetry collection launch by Spyros Tsiknas.">Παρουσίαση της ποιητικής συλλογής του Σπύρου Τσίκνα.</p>
+            </div>
+          </article>
+          <article class="ticket">
+            <div class="ticket__stub"><time datetime="2026-06-13T12:00"><b>13</b><span data-en="Jun">Ιουν</span></time><em data-en="Sat 12:00">Σάβ 12:00</em></div>
+            <figure class="ticket__poster"><img src="assets/img/events/giogiolos.jpg" alt="Το βιβλίο Γιογιόλος και η αφίσα της παρουσίασης, Σάββατο 13/6, 12:00, Βραζιλιάνα" loading="lazy" /></figure>
+            <div class="ticket__body">
+              <span class="ticket__kind" data-en="Children's book">Παιδικό βιβλίο</span>
+              <h3>«Γιογιόλος»</h3>
+              <p data-en="Children's book presentation with Missy Merida, together with Amoni bookshop.">Παρουσίαση παιδικού βιβλίου με τη Missy Merida, μαζί με το βιβλιοπωλείο Αμόνι.</p>
+            </div>
+          </article>
+          <article class="ticket">
+            <div class="ticket__stub"><time datetime="2026-05-26T19:00"><b>26</b><span data-en="May">Μαΐ</span></time><em data-en="Tue 19:00">Τρί 19:00</em></div>
+            <figure class="ticket__poster"><img src="assets/img/events/an-eisai-edo.jpg" alt="Αφίσα: Ζακλίν Πολενάκη, Αν είσαι εδώ, Τρίτη 26/5, 7μμ, μπαρ Βραζιλιάνα" loading="lazy" /></figure>
+            <div class="ticket__body">
+              <span class="ticket__kind" data-en="Book talk">Παρουσίαση</span>
+              <h3>«Αν είσαι εδώ…»</h3>
+              <p data-en="Interactive presentation of Jacqueline Polenaki's book, with Elena Karanikolou / Missy Merida and Amoni bookshop.">Διαδραστική παρουσίαση του βιβλίου της Ζακλίν Πολενάκη, με την Έλενα Καρανικολού / Missy Merida και το βιβλιοπωλείο Αμόνι.</p>
+            </div>
+          </article>
+          <article class="ticket ticket--cta">
+            <div class="ticket__body">
+              <h3 data-en="The next evening could be yours.">Η επόμενη βραδιά μπορεί να είναι δική σου.</h3>
+              <p data-en="Want to host a reading, a launch or an exhibition here?">Θέλεις να κάνεις εδώ μια παρουσίαση, μια ανάγνωση ή μια έκθεση;</p>
+              <a class="btn btn--primary" href="https://ig.me/m/brazilianabar" target="_blank" rel="noopener" data-en="Send a message">Στείλε μήνυμα</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- NIGHT -->
+    <section class="ch--night" data-time="night">
+      <div class="night__pin">
+        <div class="night__img"><img src="assets/img/neon.jpg" alt="Η ροζ επιγραφή νέον «Βραζιλιάνα» πάνω στον μπλε τοίχο, δίπλα στη φωτεινή επιγραφή PHOTOS" loading="lazy" /><canvas class="night__gl" id="neonGl" aria-hidden="true"></canvas></div>
+        <h2 class="night__line wrap" data-en="When the sun goes down, the neon comes on.">Κι όταν πέσει ο ήλιος, ανάβει το νέον.</h2>
+      </div>
+    </section>
+
+    <!-- VISIT -->
+    <section class="sec visit" id="visit" data-time="night">
+      <div class="wrap visit__grid">
+        <div class="visit__info">
+          <h2 data-en="We'll be here.">Σε περιμένουμε.</h2>
+          <address>
+            <span class="visit__street" data-en="Arkadon 4">Αρκάδων 4</span>
+            <span data-en="Plateia Merkouri, Ano Petralona, 118 52 Athens">Πλατεία Μερκούρη, Άνω Πετράλωνα, 118 52 Αθήνα</span>
+            <a class="visit__tel" href="tel:+302117108428">211 710 8428</a>
+          </address>
+          <p class="visit__note" data-en="Open every day, 10:00 to 02:00. Upcoming events are on our Instagram.">Ανοιχτά κάθε μέρα, 10:00 με 02:00. Τις επόμενες εκδηλώσεις θα τις βρεις στο Instagram.</p>
+          <div class="visit__actions">
+            <a class="btn btn--primary" href="https://www.google.com/maps/dir/?api=1&destination=%CE%91%CF%81%CE%BA%CE%AC%CE%B4%CF%89%CE%BD%204%2C%20118%2052%20%CE%91%CE%B8%CE%AE%CE%BD%CE%B1" target="_blank" rel="noopener" data-en="Directions">Οδηγίες</a>
+            <a class="btn btn--glass" href="tel:+302117108428" data-en="Call us">Κάλεσέ μας</a>
+          </div>
+          <ul class="social">
+            <li><a href="https://www.instagram.com/brazilianabar/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" class="fill"/></svg>Instagram<span>@brazilianabar</span></a></li>
+            <li><a href="https://www.facebook.com/141907829240193" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H8.8v3h2.6V21"/></svg>Facebook<span>Braziliana BAR</span></a></li>
+          </ul>
+          <div class="syros">
+            <h3 data-en="And in Ano Syros">Και στην Άνω Σύρο</h3>
+            <p><span data-en="Don Ioannou Stefanou 8, Ano Syros, 841 00">Δον Ιωάννου Στεφάνου 8, Άνω Σύρος, 841 00</span><br /><a href="tel:+302281076356">2281 076356</a></p>
+            <p class="syros__links"><a href="https://www.instagram.com/brazilianabaranosyros/" target="_blank" rel="noopener">@brazilianabaranosyros</a><a href="https://www.facebook.com/p/Braziliana-Ano-Syros-100083096452098/" target="_blank" rel="noopener">Braziliana Ano Syros</a></p>
+          </div>
+        </div>
+        <div class="visit__map">
+          <div class="pin" aria-hidden="true"><i class="pin__ring"></i><i class="pin__ring"></i><svg viewBox="0 0 40 52"><path d="M20 51s17-17.4 17-30A17 17 0 0 0 3 21c0 12.6 17 30 17 30z"/><circle cx="20" cy="21" r="6.5"/></svg></div>
+          <iframe title="Map: Arkadon 4, Ano Petralona" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            src="https://maps.google.com/maps?q=%CE%91%CF%81%CE%BA%CE%AC%CE%B4%CF%89%CE%BD%204%2C%20118%2052%20%CE%91%CE%B8%CE%AE%CE%BD%CE%B1&z=17&output=embed"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot__brand"><img src="assets/img/logo.png" alt="" width="64" height="64" loading="lazy" /><span class="neon neon--small" data-en="Braziliana">Βραζιλιάνα</span></div>
+    <p class="foot__bio">“a cool (full) bar and (All day) bar in Athens”</p>
+    <p class="foot__meta"><span data-en="Arkadon 4, Plateia Merkouri, Ano Petralona">Αρκάδων 4, Πλατεία Μερκούρη, Άνω Πετράλωνα</span> · <a href="tel:+302117108428">211 710 8428</a></p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+                   "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }
+  </script>
+  <script type="module" src="js/main.js?v=40"></script>
+</body>
+</html>

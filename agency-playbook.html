@@ -1,0 +1,346 @@
+<title>Athens Venue Playbook</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one left-aligned reading column, with full-width diagrams that break out to 1040px. */
+:root{
+  --paper:#F5F6F4; --sheet:#FFFFFF; --ink:#141719; --muted:#5C6462; --line:#D8DCD9;
+  --accent:#1E5AA8; --accent-soft:#E2EBF6; --ok:#3F6B2A;
+  --display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",Roboto,Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#111315; --sheet:#181B1D; --ink:#E8EBE9; --muted:#9AA29F; --line:#2B3032;
+  --accent:#7EAEEE; --accent-soft:#1A2A3D; --ok:#9CC47F; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#111315; --sheet:#181B1D; --ink:#E8EBE9; --muted:#9AA29F; --line:#2B3032;
+  --accent:#7EAEEE; --accent-soft:#1A2A3D; --ok:#9CC47F; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:16px/1.6 var(--body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto;padding-block:48px 96px;display:flex;flex-direction:column;gap:72px}
+.col{max-width:680px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.08}
+h1{font-size:clamp(2.2rem,5.4vw,3.9rem);font-weight:760;font-stretch:88%;letter-spacing:-.015em}
+h2{font-size:clamp(1.55rem,3vw,2.1rem);font-weight:700;font-stretch:92%}
+h3{font-size:1.08rem;font-weight:650;font-stretch:100%}
+p{margin:0}
+.label{font:500 .72rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lede{font-size:1.18rem;line-height:1.55;color:var(--ink);max-width:62ch}
+.muted{color:var(--muted)}
+section{display:flex;flex-direction:column;gap:22px}
+.stack{display:flex;flex-direction:column;gap:14px}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* top */
+header{display:flex;flex-direction:column;gap:22px}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;font:500 .8rem/1.4 var(--mono)}
+nav a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line)}
+nav a:hover{color:var(--ink);border-color:var(--ink)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
+.facts div{padding:14px 14px 16px 0;display:flex;flex-direction:column;gap:4px}
+.facts b{font:700 2rem/1 var(--display);font-stretch:85%;font-variant-numeric:tabular-nums}
+.facts span{font-size:.86rem;color:var(--muted);line-height:1.35}
+@media (max-width:640px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* flow diagram */
+.flow{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;background:var(--sheet);border:1px solid var(--line);border-radius:6px;padding:26px 18px}
+.flow .track{position:absolute;left:10%;right:10%;top:47px;height:2px;background:var(--line)}
+.flow .dot{position:absolute;top:-4px;left:0;width:10px;height:10px;border-radius:50%;background:var(--accent);animation:run 7s linear infinite}
+@keyframes run{0%{left:0}90%{left:calc(100% - 10px)}100%{left:calc(100% - 10px);opacity:0}}
+.node{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:0 6px}
+.node i{width:44px;height:44px;border-radius:50%;background:var(--sheet);border:2px solid var(--ink);display:grid;place-items:center;font:600 .78rem var(--mono);font-style:normal;position:relative;z-index:1}
+.node:nth-child(4) i{border-color:var(--accent);color:var(--accent)}
+.node b{font:600 .9rem/1.25 var(--body)}
+.node small{font-size:.8rem;color:var(--muted);line-height:1.35}
+@media (max-width:720px){
+  .flow{grid-template-columns:1fr;gap:18px;padding:20px 18px}
+  .flow .track{left:39px;right:auto;top:30px;bottom:30px;width:2px;height:auto}
+  .flow .dot{left:-4px;animation-name:runv}
+  .node{flex-direction:row;text-align:left;align-items:flex-start;gap:14px}
+  .node i{flex:none}
+  .node div{display:flex;flex-direction:column;gap:2px;min-width:0}
+}
+@keyframes runv{0%{top:0}90%{top:calc(100% - 10px)}100%{top:calc(100% - 10px);opacity:0}}
+@media (min-width:721px){.node div{display:flex;flex-direction:column;gap:4px}}
+
+/* day timeline */
+.day{position:relative;display:flex;flex-direction:column;gap:0;padding-left:0}
+.day .rail{position:absolute;left:79px;top:10px;bottom:10px;width:2px;background:var(--line)}
+.day .sun{position:absolute;left:73px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px var(--accent-soft);animation:sun 14s ease-in-out infinite}
+@keyframes sun{0%{top:6px}100%{top:calc(100% - 20px)}}
+.slot{display:grid;grid-template-columns:64px 32px minmax(0,1fr);gap:0;padding:12px 0;border-bottom:1px solid var(--line)}
+.slot:last-of-type{border-bottom:0}
+.slot time{font:500 .9rem/1.5 var(--mono);font-variant-numeric:tabular-nums;color:var(--muted)}
+.slot .t{display:flex;flex-direction:column;gap:3px;padding-left:14px}
+.slot .t b{font-weight:600}
+.slot .t span{color:var(--muted);font-size:.93rem}
+.tag{display:inline-block;font:500 .68rem/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;padding:4px 6px;border-radius:3px;background:var(--accent-soft);color:var(--accent);margin-left:6px;vertical-align:2px}
+
+/* offers table */
+.tbl{overflow-x:auto;border-top:1px solid var(--ink)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:.93rem}
+th,td{text-align:left;vertical-align:top;padding:12px 14px 12px 0;border-bottom:1px solid var(--line)}
+th{font:500 .72rem/1.2 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+td:first-child{font-weight:600;white-space:nowrap}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* venue situations */
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media (max-width:720px){.grid2{grid-template-columns:1fr}}
+.case{background:var(--sheet);border:1px solid var(--line);border-radius:6px;padding:20px 20px 22px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.case .head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.case .n{font:700 1.7rem/1 var(--display);font-stretch:85%;font-variant-numeric:tabular-nums;color:var(--accent)}
+.case ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px;font-size:.94rem}
+.case .open{font-size:.9rem;border-left:2px solid var(--ink);padding-left:10px;font-style:italic}
+
+/* roadmap */
+.road{display:flex;flex-direction:column;gap:0;border-left:2px solid var(--ink);margin-left:8px}
+.phase{position:relative;padding:0 0 34px 28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 36px}
+.phase:last-child{padding-bottom:0}
+.phase::before{content:"";position:absolute;left:-9px;top:3px;width:16px;height:16px;border-radius:50%;background:var(--paper);border:2px solid var(--ink)}
+.phase:first-child::before{background:var(--accent);border-color:var(--accent);animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 var(--accent-soft)}100%{box-shadow:0 0 0 12px transparent}}
+.phase .top{grid-column:1/-1;display:flex;flex-direction:column;gap:6px}
+.phase ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:.95rem}
+.phase .done{font-size:.9rem;background:var(--sheet);border:1px solid var(--line);border-radius:4px;padding:12px 14px;align-self:start;display:flex;flex-direction:column;gap:6px}
+.phase .done b{font:500 .7rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ok)}
+@media (max-width:720px){.phase{grid-template-columns:1fr}}
+
+/* team + rules */
+.team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink)}
+.team div{padding:14px 16px 4px 0;display:flex;flex-direction:column;gap:6px;font-size:.93rem;min-width:0}
+@media (max-width:820px){.team{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:460px){.team{grid-template-columns:1fr}}
+.rules{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.rules li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:20px;padding:12px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.rules li b{font-weight:600}
+@media (max-width:620px){.rules li{grid-template-columns:1fr;gap:4px}}
+.note{font-size:.86rem;color:var(--muted);max-width:68ch}
+.pitchline{font:600 1.35rem/1.35 var(--display);font-stretch:95%;max-width:34ch;border-left:3px solid var(--accent);padding-left:16px}
+
+@media (prefers-reduced-motion:reduce){
+  .flow .dot,.day .sun,.phase:first-child::before{animation:none}
+}
+</style>
+
+<div class="wrap">
+
+<header>
+  <span class="label">Agency playbook · Athens · November 2026</span>
+  <h1>Can a four-person studio win in the AI era? Yes, if it sells full tables.</h1>
+  <p class="lede">Venue owners don't buy "AI". They buy more bookings, fewer missed calls, better reviews and less admin at night. AI and n8n let four people deliver that at a price no traditional agency can match. This page is the plan for doing it, starting from the 110 venues you already have.</p>
+  <nav aria-label="Sections">
+    <a href="#verdict">Verdict</a><a href="#day">AI in a venue's day</a><a href="#offers">What you sell</a><a href="#venues">Strategy per venue</a><a href="#tawelti">Where Tawelti fits</a><a href="#roadmap">Step-by-step plan</a><a href="#team">Who does what</a><a href="#rules">Rules</a>
+  </nav>
+  <div class="facts">
+    <div><b>110</b><span>coffee shops and restaurants on your list</span></div>
+    <div><b>66</b><span>with no proper website of their own</span></div>
+    <div><b>20</b><span>send Maps visitors to Instagram, Facebook or Linktree</span></div>
+    <div><b>21</b><span>have under 200 Google reviews</span></div>
+  </div>
+</header>
+
+<section id="verdict">
+  <span class="label">The verdict</span>
+  <h2>AI makes websites cheap. That helps you, if you sell what comes after the website.</h2>
+  <div class="col stack">
+    <p>Anyone can now generate a decent-looking site in an afternoon. So a site on its own will keep getting cheaper, and pitching "we build websites" puts you in a race to the bottom against Wix, Framer templates and AI builders.</p>
+    <p>What a café owner in Petralona can't do alone is make the website, Instagram, Google profile, bookings and reviews work together. They also can't keep it all running while they're behind the counter. That is the job: set it up once, connect it with n8n, use AI for the repetitive parts, and charge monthly to keep it running.</p>
+    <p>Your edge is that a team can do the design, the 3D work, the automation and the AI architecture. Most local agencies have one of those. Lead with the 3D and design work, because owners judge you by how it looks. Keep them with the automations, because those save them time every day.</p>
+  </div>
+  <p class="pitchline">"We get you more bookings and handle your reviews and messages for you. You'll see the numbers every Sunday on WhatsApp."</p>
+  <p class="note">This is the one-sentence pitch. It never says AI, n8n or 3D. Those come up when they ask how.</p>
+</section>
+
+<section id="how">
+  <span class="label">What the system does, in one loop</span>
+  <h2>A guest message turns into a confirmed table without the owner touching it</h2>
+  <div class="flow" role="img" aria-label="Flow: a guest messages on Instagram, WhatsApp or the site; an AI assistant answers in Greek or English; the booking is made in Tawelti; n8n sends a reminder; the owner gets a weekly report.">
+    <div class="track" aria-hidden="true"><span class="dot"></span></div>
+    <div class="node"><i>1</i><div><b>Guest asks</b><small>Instagram DM, WhatsApp, the site or Google</small></div></div>
+    <div class="node"><i>2</i><div><b>AI answers</b><small>Hours, menu, allergens, in Greek or English</small></div></div>
+    <div class="node"><i>3</i><div><b>Table booked</b><small>Written into Tawelti, no phone call</small></div></div>
+    <div class="node"><i>4</i><div><b>n8n follows up</b><small>Reminder before, review request after</small></div></div>
+    <div class="node"><i>5</i><div><b>Owner sees it</b><small>Sunday summary on WhatsApp</small></div></div>
+  </div>
+</section>
+
+<section id="day">
+  <span class="label">AI in a venue's daily routine</span>
+  <h2>What you install, hour by hour</h2>
+  <p class="col muted">Pitch these as small jobs that disappear from the owner's day. Every one is a workflow your team can template once and reuse for every client.</p>
+  <div class="day">
+    <div class="rail" aria-hidden="true"><span class="sun"></span></div>
+    <div class="slot"><time>07:30</time><span></span><div class="t"><b>Today's specials go out by themselves <span class="tag">n8n</span></b><span>The owner types the specials into a sheet or sends a voice note. AI writes the post, and n8n publishes it to Instagram, Facebook and the Google profile.</span></div></div>
+    <div class="slot"><time>09:00</time><span></span><div class="t"><b>Review replies are waiting for approval <span class="tag">AI</span></b><span>New Google reviews from overnight get a drafted reply in the reviewer's language. The owner taps approve on WhatsApp.</span></div></div>
+    <div class="slot"><time>11:00</time><span></span><div class="t"><b>Morning pre-orders for the office crowd <span class="tag">Web</span></b><span>For cafés near Syntagma and Syngrou-Fix: order from the site, pay, pick up with no queue.</span></div></div>
+    <div class="slot"><time>13:00</time><span></span><div class="t"><b>Messages answered during the rush <span class="tag">AI</span></b><span>An assistant on DMs and the site answers the same 20 questions: are you open, do you have vegan options, can I bring a dog, is there a table for 6.</span></div></div>
+    <div class="slot"><time>16:00</time><span></span><div class="t"><b>Booking reminders cut no-shows <span class="tag">Tawelti</span></b><span>Tonight's bookings get a WhatsApp reminder with a confirm or cancel button. Cancelled tables go back on sale.</span></div></div>
+    <div class="slot"><time>20:00</time><span></span><div class="t"><b>Tourists find an English menu <span class="tag">Web</span></b><span>For Monastiraki and Thiseio: a bilingual menu page that ranks on Google, plus a translated Maps profile.</span></div></div>
+    <div class="slot"><time>23:30</time><span></span><div class="t"><b>Day closes with one message <span class="tag">n8n</span></b><span>Covers, bookings, new reviews and the rating trend, sent to the owner before they lock up.</span></div></div>
+    <div class="slot"><time>Sunday</time><span></span><div class="t"><b>Weekly report and next week's content plan <span class="tag">AI</span></b><span>What worked on social, which dishes people mention in reviews, and three post ideas for the week.</span></div></div>
+  </div>
+</section>
+
+<section id="offers">
+  <span class="label">What you sell</span>
+  <h2>Five offers, from a free door-opener to a monthly retainer</h2>
+  <p class="col muted">The order matters. The free scan gets you a meeting. The build earns the trust. The retainer pays the rent.</p>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Offer</th><th>What they get</th><th>Starting price to test</th><th>Why it matters to you</th></tr></thead>
+      <tbody>
+        <tr><td>Venue Scan</td><td>One printed page: their Maps listing, website, Instagram and reviews, with three fixes and a mock-up of their homepage.</td><td class="num">Free</td><td>Takes you 30–45 minutes with a template. It's the reason they give you 10 minutes.</td></tr>
+        <tr><td>Full audit</td><td>Speed, mobile, SEO, Google profile, social, booking flow and review health, with a 90-day plan.</td><td class="num">€150–350</td><td>Paid audits screen out people who will never buy. Credit the fee against a build.</td></tr>
+        <tr><td>Site + booking</td><td>Bilingual site with menu, photos, map, a 3D or motion hero, and Tawelti booking built in. Hosting and deployment handled.</td><td class="num">€700–2,500</td><td>Your showcase piece. A one-page café site sits at the low end; a restaurant with booking and a menu system at the high end.</td></tr>
+        <tr><td>Automation pack</td><td>Pick 3 workflows from the daily routine above: reviews, DMs, reminders, auto-posting, daily summary.</td><td class="num">€300–900 setup</td><td>Templated in n8n, so the fifth client costs you a fraction of the first.</td></tr>
+        <tr><td>Care retainer</td><td>Workflows kept running, site updates, monthly photo or video shoot, content plan, the Sunday report.</td><td class="num">€150–600 / month</td><td>Goal: retainers cover your fixed costs by month 6.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">The prices are my starting suggestions for small Athens venues, not market research. Quote them to the first ten venues, write down every reaction, and move them after five sales. Separately, offer AI consulting by the day to bigger clients (hotel groups, chains, offices) once you have case studies. That's where your AI architecture background earns the most.</p>
+</section>
+
+<section id="venues">
+  <span class="label">A clear strategy for each venue</span>
+  <h2>Your list splits into four situations. Each one gets a different opening.</h2>
+  <div class="grid2">
+    <article class="case">
+      <div class="head"><h3>No website at all</h3><span class="n">39</span></div>
+      <p class="muted">Maps shows no link. Guests can't see a menu or book.</p>
+      <ul><li>Lead with: one-page site, Google profile cleanup, Tawelti booking button.</li><li>Upsell: auto-posting and review replies.</li><li>Fastest to close. Price at the low end and aim for a retainer.</li></ul>
+      <p class="open">"People find you on Maps and there's nothing to click. Here's what it could look like."</p>
+    </article>
+    <article class="case">
+      <div class="head"><h3>Social media only</h3><span class="n">20</span></div>
+      <p class="muted">Maps sends people to Instagram, Facebook or Linktree.</p>
+      <ul><li>Lead with: a site that pulls in their Instagram, so they keep posting the way they do now.</li><li>Upsell: a DM assistant that answers and books into Tawelti.</li><li>They already care about content. Offer a monthly shoot.</li></ul>
+      <p class="open">"Your Instagram is doing the work of a website. Let it feed one."</p>
+    </article>
+    <article class="case">
+      <div class="head"><h3>Relying on someone else's page</h3><span class="n">7</span></div>
+      <p class="muted">e-food, irestaurant, a QR menu, toestiatorio, a bit.ly link, a test site or a temporary framer.app address.</p>
+      <ul><li>Lead with: their own domain and their own booking, so the guest relationship is theirs.</li><li>Keep the platforms for discovery and send repeat guests direct.</li><li>The test and framer.app sites mean someone started a site and stopped. Ask what happened.</li></ul>
+      <p class="open">"Your Maps link goes to a page you don't own. Let's fix that first."</p>
+    </article>
+    <article class="case">
+      <div class="head"><h3>Has a website</h3><span class="n">44</span></div>
+      <p class="muted">They have spent money before, so they know the value.</p>
+      <ul><li>Lead with: the paid audit. Show speed, mobile and booking problems on their own phone.</li><li>Then: redesign with a 3D hero, or keep the site and sell automations.</li><li>Best fit for the AI assistant and the Sunday report.</li></ul>
+      <p class="open">"Your site loads in X seconds on a phone. Here's what you lose."</p>
+    </article>
+  </div>
+  <div class="col stack">
+    <h3>Then adjust for the type and the area</h3>
+    <p><b>Cafés (44 on the list):</b> loyalty stamp card, morning pre-order, reels of the bar and the space. Near Syntagma and Syngrou-Fix, build around the office rush.</p>
+    <p><b>Restaurants (66):</b> bookings, no-show reminders, bilingual menus, dish photography. In Monastiraki and Thiseio, build around tourists searching in English.</p>
+    <p><b>Low review counts (21 with under 200):</b> open with the review-request flow. It's the easiest result to show in 30 days.</p>
+  </div>
+</section>
+
+<section id="tawelti">
+  <span class="label">Where Tawelti fits</span>
+  <h2>Make Tawelti the booking layer in every package</h2>
+  <div class="col stack">
+    <p>Don't sell it as a separate product. Every site you build has a "Book a table" button that goes to Tawelti. The DM assistant writes bookings into it. n8n reads tonight's bookings from it for reminders and the Sunday report.</p>
+    <p>That gives you three things. Every client becomes a Tawelti user, which you can count and show to the next venue. Bookings become data you can report on, which is what justifies the retainer. And it's harder for a client to leave when their bookings, reminders and reports all run through one system you set up.</p>
+    <p>Before you promise any of this, check what Tawelti actually exposes: a booking link, an embeddable widget, webhooks or an API. Build the n8n flows on whatever is there. If there is no API yet, start with the link and the widget and add the automations later.</p>
+  </div>
+</section>
+
+<section id="roadmap">
+  <span class="label">Step by step</span>
+  <h2>From four friends to the studio Athens venues ask for</h2>
+  <div class="road">
+    <div class="phase">
+      <div class="top"><span class="label">Weeks 1–2 · Foundation</span><h3>Be ready to show and sell</h3></div>
+      <ul>
+        <li>Pick a name and the one-sentence pitch. Get a Greek accountant to set up the company and invoicing properly.</li>
+        <li>Build your own studio site with your best 3D work. It's your portfolio, so it has to be the best thing you've made.</li>
+        <li>Build the Venue Scan template and five n8n workflows you can copy to any client.</li>
+        <li>Write a one-page contract: scope, two revision rounds, payment 50% up front.</li>
+      </ul>
+      <div class="done"><b>Done when</b><span>You can hand a venue owner a printed scan and a link to your site on the same day.</span></div>
+    </div>
+    <div class="phase">
+      <div class="top"><span class="label">Weeks 3–6 · Proof</span><h3>Three case studies, with numbers</h3></div>
+      <ul>
+        <li>Choose three venues from the list: one café, one restaurant, one with weak reviews. Do them at cost in exchange for a testimonial and permission to share the numbers.</li>
+        <li>Record the before: review count, rating, bookings per week, DMs left unanswered.</li>
+        <li>Film the whole thing. The before-and-after is your first content.</li>
+      </ul>
+      <div class="done"><b>Done when</b><span>Three live sites, workflows running, and a 30-day result for each, in their own words on video.</span></div>
+    </div>
+    <div class="phase">
+      <div class="top"><span class="label">Weeks 5–12 · Street sales</span><h3>Walk in with a mock-up, not a brochure</h3></div>
+      <ul>
+        <li>Work in pairs, one area per day, outside rush hours (roughly 10:30–12:00 and 16:00–18:00).</li>
+        <li>Visit 10 venues a day with their printed scan. Follow up on WhatsApp within 24 hours.</li>
+        <li>Track every visit in a sheet that n8n reads: visited, scan given, meeting, proposal, signed.</li>
+        <li>Email the 24 who list an address with their scan attached as a second touch, not the first.</li>
+      </ul>
+      <div class="done"><b>Done when</b><span>About 10 paying clients and at least 5 on a retainer. Drop the pitch lines that don't land.</span></div>
+    </div>
+    <div class="phase">
+      <div class="top"><span class="label">From week 4, every week · Getting known</span><h3>Make yourselves the faces of "Athens venues, upgraded"</h3></div>
+      <ul>
+        <li>Run a series on Instagram and TikTok: "We redesigned this Petralona café". The 3D hero reveal is the hook.</li>
+        <li>Post 3 short videos a week: a before-and-after, a workflow running live, or an owner talking.</li>
+        <li>Post on LinkedIn about the AI and automation side for future consulting clients. That's your voice as the architect.</li>
+        <li>Give a free 45-minute talk on AI for restaurants at a coworking space or a hospitality meetup.</li>
+      </ul>
+      <div class="done"><b>Done when</b><span>Venues start messaging you first. Track how many inbound leads come in each month.</span></div>
+    </div>
+    <div class="phase">
+      <div class="top"><span class="label">Months 3–6 · Partnerships</span><h3>Let other people bring you clients</h3></div>
+      <ul>
+        <li>Tawelti, POS resellers, coffee roasters, food photographers and hospitality accountants all visit the same owners you want.</li>
+        <li>Offer each partner a 10% referral fee on the first invoice.</li>
+        <li>Ask every happy client for one introduction, and give them a month of retainer free if it signs.</li>
+      </ul>
+      <div class="done"><b>Done when</b><span>A third of new clients come from referrals and partners.</span></div>
+    </div>
+    <div class="phase">
+      <div class="top"><span class="label">Months 6–12 · Scale</span><h3>Packages, new areas, then new sectors</h3></div>
+      <ul>
+        <li>Turn what sold into three fixed packages with fixed prices. Stop quoting from scratch.</li>
+        <li>Add neighbourhoods: Koukaki, Pangrati, Kolonaki, Exarchia, Glyfada.</li>
+        <li>Then the sectors you set aside: barbers, clothing shops, bars, lounges. The same scan and workflows mostly carry over.</li>
+        <li>Start the AI consulting days for larger hospitality groups using your case studies.</li>
+      </ul>
+      <div class="done"><b>Done when</b><span>Retainers cover all four of your basic costs, and you have a waiting list.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="team">
+  <span class="label">Who does what</span>
+  <h2>Four roles, and one person owns sales</h2>
+  <div class="team">
+    <div><h3>You · AI and architecture</h3><span class="muted">AI assistants, integrations, Tawelti, hosting and deployment, the consulting offer. You check every build before it goes live.</span></div>
+    <div><h3>Web design</h3><span class="muted">Site templates, the Venue Scan mock-ups, the design standard every client gets.</span></div>
+    <div><h3>3D and content</h3><span class="muted">3D heroes, the monthly shoots, the "we redesigned" video series.</span></div>
+    <div><h3>n8n and operations</h3><span class="muted">The workflow library, client onboarding, the visit tracker, the Sunday reports.</span></div>
+  </div>
+  <p class="col">Pick one of you to own sales: someone who likes talking to owners and checks the tracker every morning. Everyone still does street visits in the first three months. Agree on equity, decision-making and what happens if someone leaves, and put it in writing before the first invoice.</p>
+</section>
+
+<section id="rules">
+  <span class="label">Rules to keep</span>
+  <h2>Where small studios usually go wrong</h2>
+  <ul class="rules">
+    <li><b>Never open with "AI".</b><span>Open with their missed bookings or their unanswered reviews. Explain the AI only if they ask how it works.</span></li>
+    <li><b>Free work ends at three case studies.</b><span>After that, the scan is the only free thing.</span></li>
+    <li><b>Every build comes with a retainer offer.</b><span>A one-off site gets paid once. A retainer keeps paying every month.</span></li>
+    <li><b>Greek first, English second.</b><span>Owners think in Greek. Their tourist guests read English. Every deliverable has both.</span></li>
+    <li><b>Show numbers every week.</b><span>The Sunday report is why clients renew. If a workflow doesn't move a number, drop it.</span></li>
+    <li><b>Template everything.</b><span>Sites, scans, workflows, contracts. Custom work is how a four-person team ends up stuck.</span></li>
+  </ul>
+</section>
+
+</div>

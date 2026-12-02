@@ -1,0 +1,72 @@
+<template>
+  <style>
+    @font-face { font-family: "Bahn"; src: url("assets/fonts/bahnschrift.ttf"); font-weight: 300 700; font-stretch: 75% 100%; }
+    @font-face { font-family: "GeoI"; src: url("assets/fonts/georgiai.ttf"); font-style: italic; }
+    @font-face { font-family: "SegoeB"; src: url("assets/fonts/segoeuib.ttf"); font-weight: 700; }
+    @font-face { font-family: "Segoe"; src: url("assets/fonts/segoeui.ttf"); font-weight: 400; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(110% 80% at 50% 45%, #22378A 0%, #16286B 55%, #0E1A4A 100%); }
+    #s6-svg { position: absolute; inset: 0; width: 1080px; height: 1350px; }
+    .s6-fl { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%;
+      background: #FFF3C8; box-shadow: 0 0 8px 3px rgba(255,214,140,.9), 0 0 24px 8px rgba(255,180,80,.45); }
+    #s6-bloom { position: absolute; left: 90px; top: 520px; width: 900px; height: 320px; border-radius: 50%;
+      background: radial-gradient(closest-side, rgba(255,46,99,.45), rgba(255,46,99,0)); opacity: 0; }
+    #s6-badge { position: absolute; left: 425px; top: 250px; width: 230px; height: 230px; border-radius: 50%; overflow: hidden;
+      border: 10px solid #F4DF2A; background: #F4DF2A; box-shadow: 0 20px 50px rgba(0,0,0,.35); }
+    #s6-badge img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); }
+    #s6-neon { position: absolute; left: 0; right: 0; top: 560px; text-align: center; font: 400 128px "Segoe"; color: #fff; opacity: 0;
+      text-shadow: 0 0 6px #fff, 0 0 18px #FF2E63, 0 0 44px #FF2E63, 0 0 90px #FF2E63; }
+    #s6-addr { position: absolute; left: 72px; right: 72px; top: 860px; text-align: center; color: #fff; }
+    .s6-street { font: 700 82px "Bahn"; font-stretch: 75%; text-transform: uppercase; color: #F4DF2A; }
+    .s6-area { font: 400 38px "Segoe"; margin-top: 12px; }
+    .s6-en { font: italic 42px "GeoI"; color: #ffd6e0; margin-top: 30px; }
+    #s6-save { position: absolute; left: 0; right: 0; bottom: 90px; text-align: center; font: 700 28px "SegoeB"; letter-spacing: .24em; text-transform: uppercase; color: #fff; }
+    #s6-count { position: absolute; top: 60px; right: 72px; font: 700 28px "SegoeB"; letter-spacing: .12em; color: #fff; }
+  </style>
+  <div id="root" data-composition-id="s6" data-width="1080" data-height="1350">
+    <!-- the fairy-light string from the plant shelf, strung across the top -->
+    <svg id="s6-svg" data-layout-allow-overflow viewBox="0 0 1080 1350">
+      <path id="s6-wire" d="M -20 110 Q 540 330 1100 110" fill="none" stroke="#0a0f2a" stroke-width="3" />
+    </svg>
+    <div id="s6-lights"></div>
+    <div id="s6-bloom"></div>
+    <div id="s6-badge"><img src="assets/logo.png" alt="" /></div>
+    <div id="s6-neon">Βραζιλιάνα</div>
+    <div id="s6-addr">
+      <div class="s6-street" id="s6-street">Αρκάδων 4</div>
+      <div class="s6-area" id="s6-area">Πλατεία Μερκούρη · Άνω Πετράλωνα</div>
+      <div class="s6-en" id="s6-en">Open all day. Come as you are.</div>
+    </div>
+    <div id="s6-save">Αποθήκευσε το ποστ · Save for later</div>
+    <div id="s6-count">06 / 06</div>
+  </div>
+  <script>
+    (() => {
+      const wire = document.getElementById("s6-wire"), L = wire.getTotalLength(), host = document.getElementById("s6-lights"), lights = [];
+      for (let d = 30; d < L; d += 46) {
+        const p = wire.getPointAtLength(d), b = document.createElement("div");
+        b.className = "s6-fl"; b.style.left = p.x + "px"; b.style.top = p.y + 8 + "px"; host.appendChild(b); lights.push(b);
+      }
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(wire, { strokeDasharray: L, strokeDashoffset: L }, { strokeDashoffset: 0, duration: 0.8, ease: "power2.inOut" }, 0);
+      // lights come on left to right, then twinkle (a fixed function of time)
+      const clock = { t: 0 };
+      tl.fromTo(clock, { t: 0 }, { t: 6, duration: 6, ease: "none", onUpdate: () => {
+        const t = clock.t;
+        lights.forEach((b, i) => {
+          const on = t > 0.3 + i * 0.035;
+          b.style.opacity = on ? (0.55 + 0.45 * Math.sin(t * 3.2 + i * 1.7)).toFixed(3) : 0;
+        });
+      } }, 0);
+      tl.fromTo("#s6-badge", { scale: 0.2, opacity: 0, rotation: -20 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.8, ease: "back.out(1.7)" }, 0.5);
+      // neon strikes: stutter, then holds
+      [[1.1, 0.8], [1.16, 0.1], [1.24, 0.95], [1.32, 0.3], [1.45, 1]].forEach(([t, o]) => tl.set("#s6-neon", { opacity: o }, t));
+      [[1.1, 0.6], [1.16, 0], [1.24, 0.7], [1.32, 0.2], [1.45, 1]].forEach(([t, o]) => tl.set("#s6-bloom", { opacity: o }, t));
+      tl.fromTo("#s6-street", { opacity: 0, filter: "blur(8px)", y: 16 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.5, ease: "expo.out" }, 1.9);
+      tl.fromTo("#s6-area", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.4, ease: "power4.out" }, 2.1);
+      tl.fromTo("#s6-en", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.4, ease: "power4.out" }, 2.4);
+      tl.fromTo("#s6-save", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 2.9);
+      tl.fromTo("#s6-count", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.3);
+      window.__timelines["s6"] = tl;
+    })();
+  </script>
+</template>

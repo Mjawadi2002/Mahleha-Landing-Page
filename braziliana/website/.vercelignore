@@ -1,0 +1,4 @@
+# never upload secrets or local-only tooling
+.env
+.env.*
+worker/
