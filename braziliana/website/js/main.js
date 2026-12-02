@@ -6,6 +6,7 @@ import { initChat } from "./chat.js?v=35";
 import { initNeon } from "./neon.js?v=2";
 import { initSun } from "./sun.js?v=1";
 import { initMenuPalms, initReadingLamp, initPetals } from "./ambient.js?v=1";
+import { initCurtains, initFoosBall, initNeonReflection } from "./ambient2.js?v=1";
 import { initBoothCam } from "./booth-cam.js?v=2";
 
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -621,3 +622,7 @@ listeners.push(() => cam.localize());
 initMenuPalms($("#menu"), { reduced });
 initReadingLamp($(".events__pin"), { reduced });
 initPetals($("#visit"), { reduced });
+initCurtains($(".ch--booth"), { reduced });
+initFoosBall($(".ch--foos"), { reduced });
+const reflection = initNeonReflection($(".foot__brand"), { getText: () => brandOf(lang), reduced });
+listeners.push(() => reflection.localize());
