@@ -142,15 +142,6 @@ function revealText(scope, opts = {}) {
 }
 
 if (!reduced) {
-  /* MORNING: the round window opens; the room's blurred light is already behind it */
-  // starts opening as the section rises into view and is fully open early,
-  // so the whole room holds on screen (with its text) before the next chapter
-  gsap.timeline({ scrollTrigger: { trigger: ".ch--morning", start: "top 90%", end: "top -45%", scrub: 0.5 } })
-    .fromTo(".morning__frame",
-      { clipPath: desktop() ? "inset(14% 22% 14% 22% round 320px)" : "inset(20% 10% 20% 10% round 320px)" },
-      { clipPath: "inset(0% 0% 0% 0% round 0px)", ease: "power2.inOut", duration: 1 })
-    .fromTo(".morning__frame img", { scale: 1.2 }, { scale: 1, ease: "none", duration: 1 }, 0)
-    .fromTo(".morning__copy > *", { opacity: 0, y: 40, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", stagger: 0.08, duration: 0.3, ease: "power3.out" }, 0.7);
   // the hero hands over: its words lift away as the window rises
   gsap.to(".hero__copy, .hero__hint", { y: -80, opacity: 0, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
 
@@ -688,14 +679,14 @@ if (foosVid && !reduced) {
   };
   render(); listeners.push(render);
   if (reduced) { v.controls = true; return; }
-  ScrollTrigger.create({ trigger: "#tour", start: "top top", end: "bottom bottom", onUpdate: (st) => {
+  ScrollTrigger.create({ trigger: "#place", start: "top top", end: "bottom bottom", onUpdate: (st) => {
     p = st.progress; bar.style.transform = `scaleX(${p})`;
     let k = 0; STOPS.forEach((s, i) => { if (p >= s.at) k = i; });
     if (k !== on) { on = k; $$("#tourStops li").forEach((li, i) => li.classList.toggle("is-on", i === on)); }
   } });
   scrubber(v, () => p, { ease: 0.16 });
-  gsap.fromTo(".tour__frame", { y: 120, rotation: 4, opacity: 0 }, { y: 0, rotation: 0, opacity: 1, ease: "expo.out", duration: 1.4, scrollTrigger: { trigger: "#tour", start: "top 75%" } });
-  gsap.fromTo(".tour__copy > *", { y: 40, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.1, ease: "expo.out", duration: 1.1, scrollTrigger: { trigger: "#tour", start: "top 60%" } });
+  gsap.fromTo(".tour__frame", { y: 120, rotation: 4, opacity: 0 }, { y: 0, rotation: 0, opacity: 1, ease: "expo.out", duration: 1.4, scrollTrigger: { trigger: "#place", start: "top 75%" } });
+  gsap.fromTo(".tour__copy > *", { y: 40, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.1, ease: "expo.out", duration: 1.1, scrollTrigger: { trigger: "#place", start: "top 60%" } });
 })();
 
 /* HERO: in the evening and at night (Athens time) the diorama's lights come on for real.

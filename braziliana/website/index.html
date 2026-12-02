@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Piazzolla:ital,opsz,wght@0,8..30,400..900;1,8..30,400..700&family=Sofia+Sans:ital,wght@0,400..800;1,400..600&family=Sofia+Sans+Extra+Condensed:wght@600..900&family=Comfortaa:wght@300;400&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="assets/img/neon.jpg" />
-  <link rel="stylesheet" href="css/style.css?v=52" />
+  <link rel="stylesheet" href="css/style.css?v=53" />
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"BarOrPub","name":"Βραζιλιάνα (Braziliana)","image":"assets/img/neon.jpg",
    "address":{"@type":"PostalAddress","streetAddress":"Αρκάδων 4, Πλατεία Μερκούρη","addressLocality":"Άνω Πετράλωνα, Αθήνα","postalCode":"118 52","addressCountry":"GR"},
@@ -107,7 +107,7 @@
     <div class="marquee" id="marquee" aria-hidden="true"><div class="marquee__track" id="marqueeTrack"></div></div>
 
     <!-- TOUR: scroll walks you through the room -->
-    <section class="ch--tour" id="tour">
+    <section class="ch--tour" id="place" data-time="morning">
       <div class="tour__pin">
         <div class="tour__glow" aria-hidden="true"></div>
         <div class="tour__copy wrap">
@@ -118,22 +118,7 @@
         <figure class="tour__frame">
           <video class="tour__vid" id="tourVid" muted playsinline preload="metadata" poster="assets/video/tour.webp"></video>
           <i class="tour__bar" aria-hidden="true"><b id="tourBar"></b></i>
-          <figcaption data-en="AI-animated from photos of the venue.">Κινούμενη εικόνα με AI από φωτογραφίες του χώρου.</figcaption>
         </figure>
-      </div>
-    </section>
-
-    <!-- MORNING: the round window opens to the room -->
-    <section class="ch--morning" id="place" data-time="morning">
-      <div class="morning__pin">
-        <div class="morning__ambient" aria-hidden="true"><img src="assets/img/table.png" alt="" /></div>
-        <figure class="morning__frame">
-          <img src="assets/img/table.png" alt="Το εσωτερικό της Βραζιλιάνας με το μακρύ τραπέζι και τα τζάμια προς τον δρόμο" />
-        </figure>
-        <div class="morning__copy wrap">
-          <h2 data-en="In the morning, the door is open.">Το πρωί, η πόρτα είναι ανοιχτή.</h2>
-          <p data-en="Light pours in through the front windows. Outside, the neighbourhood wakes up.">Το φως μπαίνει από τα τζάμια. Απ' έξω, η γειτονιά ξυπνάει.</p>
-        </div>
       </div>
     </section>
 
@@ -362,6 +347,6 @@
     { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
                    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }
   </script>
-  <script type="module" src="js/main.js?v=48"></script>
+  <script type="module" src="js/main.js?v=49"></script>
 </body>
 </html>

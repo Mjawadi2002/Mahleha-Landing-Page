@@ -849,3 +849,8 @@ html[dir="rtl"] .tour__bar b { transform-origin: right; }
   .tour__pin { position: relative; height: auto; padding-block: 100px; }
 }
 .hero__box.is-video { aspect-ratio: 9 / 16; }
+/* phones: the tour card fills the space left under the heading, whole and centred */
+@media (max-width: 900px) {
+  .tour__pin { display: flex; flex-direction: column; align-items: center; padding: 76px 20px 22px; gap: 14px; }
+  .tour__frame { flex: 1 1 0; min-height: 0; height: auto; width: auto; max-width: 100%; aspect-ratio: 9 / 16; align-self: center; }
+}
