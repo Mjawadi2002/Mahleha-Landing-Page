@@ -315,18 +315,7 @@ if (!reduced) {
 /* ---------- evenings: the pages ---------- */
 let pagesProgress = 0;
 // progress starts while the section is still rising into view, so it is already moving when it pins
-ScrollTrigger.create({ trigger: ".ch--pages", start: "top 65%", end: "bottom bottom", scrub: true, onUpdate: (s) => { pagesProgress = s.progress; clayWord(s.progress); } });
-
-/* the ink settles, then the word rises out of the mud as clay */
-function clayWord(p) {
-  if (reduced) return;
-  const fig = $("#clayWord"); if (!fig) return;
-  const t = Math.min(1, Math.max(0, (p - 0.5) / 0.32));
-  const e = 1 - Math.pow(1 - t, 3);
-  fig.style.opacity = Math.min(1, t * 2.2);
-  fig.style.clipPath = `inset(${(1 - e) * 100}% -40px -60px -40px)`;
-  fig.querySelector("video").style.transform = `translateY(${(1 - e) * 18}%) scale(${1.08 - e * 0.08})`;
-}
+ScrollTrigger.create({ trigger: ".ch--pages", start: "top 65%", end: "bottom bottom", scrub: true, onUpdate: (s) => { pagesProgress = s.progress; } });
 
 /* ---------- HERO diorama: neon switches on, floats, follows the cursor, then the camera dives in ---------- */
 (function diorama() {
@@ -645,10 +634,6 @@ function scrubber(v, getP, { ease = 0.2 } = {}) {
     if (!v.seeking && Math.abs(v.currentTime - cur) > 0.025) v.currentTime = cur;
   })();
 }
-
-/* EVENINGS: ΠΟΙΗΣΗ rises out of the mud with the scroll */
-const poiisi = $("#clayWord video");
-if (poiisi && !reduced) scrubber(poiisi, () => Math.min(1, Math.max(0, (pagesProgress - 0.5) / 0.4)));
 
 /* FOOSBALL: the clay replay loops while it's on screen */
 const foosVid = $("video.foos__clay");
