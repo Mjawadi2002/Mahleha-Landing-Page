@@ -5,6 +5,7 @@ import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
 import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+import { drawPalm } from "./palm.js?v=1";
 
 export function initRope(canvas, { getScrollVelocity = () => 0, reduced = false } = {}) {
   const mobile = matchMedia("(max-width: 900px)").matches;
@@ -20,35 +21,7 @@ export function initRope(canvas, { getScrollVelocity = () => 0, reduced = false 
   // palm fronds (the palms of the logo and the printed menu) sway their shadows across it and
   // leaves dapple the light. The light's colour follows the hour in Athens (hero[data-phase]).
   function palmTexture() {
-    const S = mobile ? 512 : 1024, c = document.createElement("canvas"), g = c.getContext("2d");
-    c.width = c.height = S;
-    g.fillStyle = "#000"; g.fillRect(0, 0, S, S);
-    g.strokeStyle = "#fff"; g.lineCap = "round";
-    const frond = (x0, y0, ang, len, bend) => {
-      const cx = x0 + Math.cos(ang) * len * 0.5 + bend * S * 0.12, cy = y0 + Math.sin(ang) * len * 0.5 + S * 0.05;
-      const x1 = x0 + Math.cos(ang) * len, y1 = y0 + Math.sin(ang) * len + S * 0.12;
-      g.lineWidth = S * 0.012; g.beginPath(); g.moveTo(x0, y0); g.quadraticCurveTo(cx, cy, x1, y1); g.stroke();
-      for (let t = 0.08; t < 0.98; t += 0.032) {
-        const u = 1 - t, px = u * u * x0 + 2 * u * t * cx + t * t * x1, py = u * u * y0 + 2 * u * t * cy + t * t * y1;
-        const tx = 2 * u * (cx - x0) + 2 * t * (x1 - cx), ty = 2 * u * (cy - y0) + 2 * t * (y1 - cy), tl = Math.hypot(tx, ty);
-        const dx = tx / tl, dy = ty / tl, L = len * 0.3 * Math.sin(Math.PI * (0.12 + 0.88 * t)) * (1 - t * 0.35);
-        for (const side of [-1, 1]) {
-          const a = side * (1.05 - t * 0.35);
-          let lx = dx * Math.cos(a) - dy * Math.sin(a), ly = dx * Math.sin(a) + dy * Math.cos(a);
-          ly += 0.55; const ll = Math.hypot(lx, ly); lx /= ll; ly /= ll;           // leaflets droop
-          g.lineWidth = S * 0.011 * (1 - t * 0.5);
-          g.beginPath(); g.moveTo(px, py);
-          g.quadraticCurveTo(px + lx * L * 0.55 + side * dy * L * 0.08, py + ly * L * 0.45, px + lx * L, py + ly * L);
-          g.stroke();
-        }
-      }
-    };
-    frond(S * 1.02, S * -0.04, Math.PI * 0.82, S * 0.95, -0.6);
-    frond(S * 1.04, S * 0.02, Math.PI * 0.95, S * 0.8, 0.4);
-    frond(S * 0.98, S * -0.06, Math.PI * 0.66, S * 0.7, -0.2);
-    const soft = document.createElement("canvas"); soft.width = soft.height = S;
-    const sg = soft.getContext("2d"); sg.filter = `blur(${S * 0.0028}px)`; sg.drawImage(c, 0, 0);
-    const tex = new THREE.CanvasTexture(soft);
+    const tex = new THREE.CanvasTexture(drawPalm(mobile ? 512 : 1024, { blur: 0.0028 }));
     tex.wrapS = tex.wrapT = THREE.ClampToEdgeWrapping; tex.generateMipmaps = true; tex.minFilter = THREE.LinearMipmapLinearFilter;
     return tex;
   }

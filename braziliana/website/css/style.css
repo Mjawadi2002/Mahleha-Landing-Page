@@ -776,3 +776,9 @@ html[lang="ar"] body { font-family: "IBM Plex Sans Arabic", var(--sans); }
 h2, .visit__street, .sheet__links a span, .menu__tab { letter-spacing: -0.018em; word-spacing: 0.1em; }
 .now { white-space: nowrap; flex-wrap: nowrap; font-size: 13px; }
 @media (min-width: 901px) { .hero h1 { font-size: clamp(56px, 8.2vw, 128px); } }
+
+/* live background layers (ambient.js) sit behind each section's content */
+.amb { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+.menu > :not(.amb), .events__pin > :not(.amb), .visit > :not(.amb) { position: relative; z-index: 1; }
+.events__pin > .events__marquee { position: absolute; }
+.menu, .visit { overflow: hidden; }

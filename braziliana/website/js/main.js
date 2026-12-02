@@ -1,10 +1,11 @@
-import { initRope } from "./rope.js?v=14";
+import { initRope } from "./rope.js?v=15";
 import { initInk } from "./ink.js?v=32";
 import { LANGS, T, UI, TITLES, FLAGS } from "./i18n.js?v=32";
 import { MENU, ICONS, pick, price } from "./menu-data.js?v=20";
 import { initChat } from "./chat.js?v=35";
 import { initNeon } from "./neon.js?v=2";
 import { initSun } from "./sun.js?v=1";
+import { initMenuPalms, initReadingLamp, initPetals } from "./ambient.js?v=1";
 import { initBoothCam } from "./booth-cam.js?v=2";
 
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -615,3 +616,8 @@ if (!reduced) gsap.fromTo("#now, #phase", { opacity: 0, y: 14 }, { opacity: 1, y
 /* ---------- a real photo booth on the visitor's own camera ---------- */
 const cam = initBoothCam({ trigger: $("#boothCam"), getLang: () => lang, getBrand: () => brandOf(lang), reduced });
 listeners.push(() => cam.localize());
+
+/* ---------- live layers from the venue: menu palms, a reading lamp for book nights, bougainvillea at the door ---------- */
+initMenuPalms($("#menu"), { reduced });
+initReadingLamp($(".events__pin"), { reduced });
+initPetals($("#visit"), { reduced });
