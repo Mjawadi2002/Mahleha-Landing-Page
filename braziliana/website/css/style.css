@@ -782,3 +782,10 @@ h2, .visit__street, .sheet__links a span, .menu__tab { letter-spacing: -0.018em;
 .menu > :not(.amb), .events__pin > :not(.amb), .visit > :not(.amb) { position: relative; z-index: 1; }
 .events__pin > .events__marquee { position: absolute; }
 .menu, .visit { overflow: hidden; }
+/* the menu glow fades out fully inside its box: no hard edges */
+.menu__glow { inset: -18% -10%; background:
+  radial-gradient(34% 38% at 70% 52%, rgba(255, 61, 110, 0.15), rgba(255, 61, 110, 0) 100%),
+  radial-gradient(36% 40% at 24% 42%, rgba(60, 90, 220, 0.24), rgba(60, 90, 220, 0) 100%); }
+/* layers fade out at the section edges instead of being cut */
+.amb { -webkit-mask-image: linear-gradient(180deg, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(180deg, transparent, #000 14%, #000 86%, transparent); }
+.amb--lamp { -webkit-mask-image: linear-gradient(180deg, #000 80%, transparent); mask-image: linear-gradient(180deg, #000 80%, transparent); }

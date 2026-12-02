@@ -200,7 +200,7 @@ if (!reduced) {
 /* ---------- MENU: four categories, a neon drawing each, scroll steps through them ---------- */
 (function menu() {
   // clay renders from Higgsfield; categories without one keep their neon drawing
-  const CLAY = { coffee: "assets/hf/coffee.webp" };
+  const CLAY = {}; // every category uses its neon drawing
   const art = $(".menu__art"), clayImg = $("#menuClay");
   const tabs = $("#menuTabs"), board = $("#menuBoard"), icon = $("#menuIcon"), bar = $("#menuProgress"), sec = $("#menu");
   let current = -1;
